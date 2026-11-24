@@ -3,7 +3,7 @@ Site Sakuri — mode d'emploi
 2. Nouvelle version Android : copie ton APK dans telechargements/ sous le nom Sakuri.apk, puis change version et date dans index.html (bloc SITE). La taille et l'empreinte SHA-256 se calculent toutes seules quand le site est en ligne (https) ; hors ligne, remplis-les dans le bloc SITE.
    Pour l'instant le site annonce Android 1.1.0 : le fichier Sakuri.apk n'est PAS inclus, ajoute le tien.
 2b. WINDOWS : sakuri-windows.zip (le .exe portable zippé, ~105 Mo) dépasse la limite de 100 Mo par fichier d'un dépôt GitHub. Il est donc publié dans une Release GitHub (onglet « Releases » du dépôt), et SITE.windows.fichier contient le lien de téléchargement de cette Release. Nouvelle version Windows : crée une nouvelle Release avec le nouveau zip, puis mets à jour fichier, taille, version, date et sha256 (sha256sum sakuri-windows.zip) dans SITE.windows.
-3. Nouvelle version Linux : remplace telechargements/sakuri-linux.zip et mets à jour le bloc SITE.linux.
+3. LINUX : Sakuri-x.y.z.AppImage (déjà compilé, ~120 Mo) est publié dans une Release GitHub, comme Windows. Nouvelle version Linux : crée une Release avec la nouvelle AppImage, puis mets à jour fichier, taille, version, date et sha256 (sha256sum Sakuri-x.y.z.AppImage) dans SITE.linux. L'AppImage ne contient que le programme : tes favoris, ton historique et tes réglages restent dans ~/.config/Sakuri sur ton PC.
 4. Nouveautés, FAQ, fonctions : même bloc SITE (la plus récente en premier).
 5. Captures : mets les images dans images/ puis indique leur chemin dans "galerie" (src: 'images/xxx.png').
 6. Logo : modifie le symbole <symbol id="logo"> au début de la page.

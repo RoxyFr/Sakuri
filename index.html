@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sakuri Browser 桜</title>
-<meta name="description" content="Sakuri, un navigateur web au parfum de cerisier en fleurs. Téléchargement Android et Windows, et guide de compilation Linux.">
+<meta name="description" content="Sakuri, un navigateur web au parfum de cerisier en fleurs. Téléchargements pour Linux, Windows et Android.">
 <meta name="theme-color" content="#fff7fa">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sakuri Browser 桜">
-<meta property="og:description" content="Un navigateur au parfum de cerisier en fleurs. Téléchargement Android et Windows, et guide de compilation Linux.">
+<meta property="og:description" content="Un navigateur au parfum de cerisier en fleurs. Téléchargements pour Linux, Windows et Android.">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 28 28'%3E%3Cg fill='%23ffe3ec' stroke='%23c2386f' stroke-width='1'%3E%3Cpath id='p' d='M0-2C-8-4-9-12-4-13.500L0-10.500 4-13.500C9-12 8-4 0-2Z'/%3E%3Cuse href='%23p' transform='rotate(72)'/%3E%3Cuse href='%23p' transform='rotate(144)'/%3E%3Cuse href='%23p' transform='rotate(216)'/%3E%3Cuse href='%23p' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2.200' fill='%23c2386f'/%3E%3C/svg%3E">
@@ -362,7 +362,7 @@ body.on-legal #home { display: none; }
 </header>
 
 <main class="wrap" id="contenu" tabindex="-1">
-<noscript><div class="noscript"><p><b>Sakuri Browser 桜</b> : un navigateur au parfum de cerisier en fleurs, pour Linux, Windows et Android.</p><p>Ce site a besoin de JavaScript pour s’afficher. Tu peux quand même télécharger directement : <a href="telechargements/Sakuri.apk">Sakuri.apk (Android)</a> · <a href="https://github.com/RoxyFr/sakuri/releases/download/windows-1.0.0/sakuri-windows.zip">sakuri-windows.zip (Windows)</a> · <a href="telechargements/sakuri-linux.zip">sakuri-linux.zip (Linux, projet à compiler)</a>.</p><p lang="en">English: Sakuri Browser is a browser with the scent of cherry blossoms, for Linux, Windows and Android. This site needs JavaScript to display; you can still download directly with the links above.</p></div></noscript>
+<noscript><div class="noscript"><p><b>Sakuri Browser 桜</b> : un navigateur au parfum de cerisier en fleurs, pour Linux, Windows et Android.</p><p>Ce site a besoin de JavaScript pour s’afficher. Tu peux quand même télécharger directement : <a href="telechargements/Sakuri.apk">Sakuri.apk (Android)</a> · <a href="https://github.com/RoxyFr/sakuri/releases/download/windows-1.0.1/sakuri-windows.zip">sakuri-windows.zip (Windows)</a> · <a href="https://github.com/RoxyFr/sakuri/releases/download/linux-1.3.3/Sakuri-1.3.3.AppImage">Sakuri-1.3.3.AppImage (Linux)</a>.</p><p lang="en">English: Sakuri Browser is a browser with the scent of cherry blossoms, for Linux, Windows and Android. This site needs JavaScript to display; you can still download directly with the links above.</p></div></noscript>
 <div id="home">
 
   <section class="hero" id="accueil">
@@ -422,7 +422,7 @@ body.on-legal #home { display: none; }
     <div class="sec-head">
       <span class="eyebrow">Téléchargements</span>
       <h2>Prends Sakuri avec toi</h2>
-      <p>Sakuri est un projet personnel : les fichiers Android et Windows se téléchargent directement ici, et la version Linux se construit en quelques minutes.</p>
+      <p>Sakuri est un projet personnel : les versions Linux, Windows et Android se téléchargent ici, déjà prêtes. Rien à compiler.</p>
     </div>
     <div class="dl-grid">
       <article class="panel" id="android">
@@ -462,7 +462,7 @@ body.on-legal #home { display: none; }
         <h3 style="font-size:17px">Installer sur Windows</h3>
         <ol>
           <li>Télécharge <b>sakuri-windows.zip</b> et décompresse-le (clic droit → Extraire tout) dans un dossier de ton choix (Documents, Bureau…).</li>
-          <li>Ouvre le dossier <b>dist</b> : le fichier <b>.exe</b> est dedans. Double-clique dessus : il n'y a rien à installer, Sakuri se lance directement.</li>
+          <li>Double-clique sur le fichier <b>.exe</b> qui en sort : il n'y a rien à installer, Sakuri se lance directement.</li>
           <li>Si Windows affiche « Windows a protégé votre ordinateur » (SmartScreen), clique sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b> : le fichier n'est pas signé.</li>
           <li>Pour mettre à jour, remplace l'ancien .exe par le nouveau : favoris, historique et réglages sont conservés.</li>
         </ol>
@@ -474,32 +474,22 @@ body.on-legal #home { display: none; }
         <dl class="facts">
           <div><dt>Version</dt><dd id="l-v2"></dd></div>
           <div><dt>Mise à jour</dt><dd id="l-date"></dd></div>
-          <div><dt>Format</dt><dd>AppImage</dd></div>
+          <div><dt>Taille</dt><dd id="l-size"></dd></div>
         </dl>
         <a class="btn primary" id="l-btn" href="#" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
-          Télécharger les fichiers du projet
+          Télécharger pour Linux
         </a>
         <div class="hash"><span>Empreinte SHA-256 du fichier</span><code id="l-sha"></code><button type="button" data-copy="l-sha">Copier</button></div>
-        <p class="warn">Sakuri se construit soi-même sur ton PC : tu télécharges le projet, une commande crée l'AppImage. Le guide complet est juste en dessous.</p>
-      </article>
-    </div>
-
-    <div class="linux" id="linux">
-      <div class="sec-head">
-        <span class="eyebrow">Guide Linux</span>
-        <h2>Compiler Sakuri sur Nobara (KDE Plasma)</h2>
-        <p>Six étapes, avec le terminal Konsole et le gestionnaire de fichiers Dolphin. Compte une dizaine de minutes la première fois.</p>
-      </div>
-      <div class="steps" id="steps"></div>
-      <div class="panel" style="margin-top:20px">
-        <h3>Mettre à jour Sakuri</h3>
+        <h3 style="font-size:17px">Installer sur Linux</h3>
         <ol>
-          <li>Télécharge à nouveau <code class="i">sakuri-linux.zip</code> et décompresse-le dans un <b>nouveau dossier</b>.</li>
-          <li>Ouvre un terminal dedans (touche <b>F4</b> dans Dolphin) et lance <code class="i">bash construire.sh</code>.</li>
-          <li>Remplace l'ancien AppImage par le nouveau. Tes favoris, ton historique et tes réglages sont conservés.</li>
+          <li>Télécharge le fichier <b>.AppImage</b> : c'est Sakuri en entier, déjà prêt. Rien à compiler, rien à installer.</li>
+          <li>Rends-le exécutable : clic droit → <b>Propriétés</b> → <b>Permissions</b> → coche <b>Exécutable</b> (ou <code class="i">chmod +x Sakuri-*.AppImage</code> dans un terminal).</li>
+          <li>Double-clique dessus : Sakuri se lance.</li>
+          <li>Pour mettre à jour, remplace l'ancien AppImage par le nouveau : favoris, historique et réglages sont conservés.</li>
         </ol>
-      </div>
+        <p class="warn">Sur Nobara ou Fedora, si l'AppImage ne démarre pas, installe <code class="i">fuse-libs</code> : <code class="i">sudo dnf install fuse-libs</code>.</p>
+      </article>
     </div>
 
     <div class="reqs" id="configuration">
@@ -508,7 +498,7 @@ body.on-legal #home { display: none; }
         <ul>
           <li><b>Android :</b> Android 10 ou plus récent, quelques Mo d’espace libre.</li>
           <li><b>Windows :</b> Windows 10 ou plus récent, 64 bits. Le fichier est autonome : rien à installer, pas besoin de Node.js.</li>
-          <li><b>Linux :</b> un PC 64 bits (x86_64), Node.js et npm pour la compilation (le guide l’installe), et quelques centaines de Mo d’espace libre pendant la construction.</li>
+          <li><b>Linux :</b> un PC 64 bits (x86_64). L’AppImage est autonome : rien à installer ni à compiler.</li>
           <li><b>Testé sur :</b> Nobara (Fedora) avec KDE Plasma. Les autres distributions ne sont pas testées.</li>
         </ul>
       </div>
@@ -590,7 +580,7 @@ body.on-legal #home { display: none; }
   <h2>Fourni tel quel</h2>
   <p>Le logiciel est fourni « en l'état », sans garantie d'aucune sorte, notamment de bon fonctionnement, de disponibilité ou d'adéquation à un usage particulier. Tu l'utilises à tes risques. L'auteur ne peut pas être tenu responsable des pertes de données ou des dommages liés à son usage.</p>
   <h2>Installation</h2>
-  <ul><li>L'application Android n'est pas signée pour le Play Store : ton téléphone peut afficher des avertissements à l'installation.</li><li>La version Linux se construit sur ta machine à partir des fichiers du projet.</li><li>Ne télécharge Sakuri que depuis ce site ou depuis la personne qui te l'a transmis.</li></ul>
+  <ul><li>L'application Android n'est pas signée pour le Play Store : ton téléphone peut afficher des avertissements à l'installation.</li><li>Les versions Linux et Windows ne sont pas signées : ton système peut afficher un avertissement au premier lancement.</li><li>Ne télécharge Sakuri que depuis ce site ou depuis la personne qui te l'a transmis.</li></ul>
   <h2>Navigation privée et protection</h2>
   <p>Le mode privé de Sakuri n'enregistre pas l'historique et efface les données de la session à sa fermeture. Il ne rend pas anonyme : les sites, ton fournisseur d'accès et ton réseau peuvent toujours voir ton activité.</p>
   <h2>Ce que tu t'engages à ne pas faire</h2>
@@ -692,15 +682,27 @@ const SITE = {
   // sont calculées toutes seules à partir du fichier. Hors ligne, remplis-les ici (sha256sum telechargements/Sakuri.apk).
   android: { version: '1.1.0', date: '6 novembre 2026', taille: '128 Ko', fichier: 'telechargements/Sakuri.apk',
              sha256: '368c92075b8407f619c581307dc6ad7b474358d02807af81564bfdd8b8c5e42a' },
-  // Windows : sakuri-windows.zip (le .exe portable zippé) dépasse les 100 Mo autorisés par fichier dans un dépôt GitHub,
-  // il est donc publié dans une Release GitHub et le bouton pointe vers son lien. Nouvelle version : nouvelle Release,
-  // puis mets à jour fichier, taille et sha256 (sha256sum sakuri-windows.zip) ici.
-  windows: { version: '1.0.0', date: '10 novembre 2026', taille: '105 Mo', fichier: 'https://github.com/RoxyFr/sakuri/releases/download/windows-1.0.0/sakuri-windows.zip', sha256: '4fa777a33acdd761bb375e8d32c590be21372e6b35f97da230c318cc3ed18d84' },
-  linux:   { version: '1.3.2', date: '10 novembre 2026', fichier: 'telechargements/sakuri-linux.zip', appimage: 'Sakuri-1.3.2.AppImage',
-             sha256: 'b3facc4a23d88bc52e393901177b848dadb6948e89241c2d226da7bfd63e47a3' },   // recalculer avec : sha256sum telechargements/sakuri-linux.zip
+  // Windows et Linux : les fichiers dépassent les 100 Mo autorisés par fichier dans un dépôt GitHub, ils sont donc publiés
+  // dans des Releases GitHub et les boutons pointent vers leur lien. Nouvelle version : nouvelle Release, puis mets à jour
+  // fichier, taille et sha256 (sha256sum du fichier) ici.
+  windows: { version: '1.0.1', date: '24 novembre 2026', taille: '106 Mo', fichier: 'https://github.com/RoxyFr/sakuri/releases/download/windows-1.0.1/sakuri-windows.zip', sha256: 'a9cf36ca6022b180eeaaeb1318ff77ae3c38b0925c1a5f486a8e55a0b1d73e6d' },
+  linux:   { version: '1.3.3', date: '24 novembre 2026', taille: '121 Mo', fichier: 'https://github.com/RoxyFr/sakuri/releases/download/linux-1.3.3/Sakuri-1.3.3.AppImage',
+             sha256: '58b1060df39eef15f9551d823e714cbefb30bf66136e6679579e90bdbfbde502' },
 
   // Version la plus récente en premier.
   nouveautes: [
+    { version: '1.8', plateforme: 'Site', date: '24 novembre 2026',
+      nouveautes: ['Linux se télécharge maintenant déjà prêt : un fichier AppImage, sans compilation'],
+      ameliorations: ['Le guide de compilation Linux est retiré : il n’est plus nécessaire', 'Étapes d’installation Linux, taille et empreinte SHA-256 de l’AppImage dans les téléchargements'],
+      corrections: ['Étapes d’installation Windows : le fichier .exe est directement dans le zip'] },
+    { version: '1.3.3', plateforme: 'Linux', date: '24 novembre 2026',
+      nouveautes: ['Sakuri se télécharge maintenant déjà prêt : un fichier AppImage à lancer, plus besoin de compiler'],
+      ameliorations: ['Chromium mis à jour en version 156.0.8078.109 (Electron 45.5.0), avec les dernières corrections de sécurité', 'Paramètres → À propos : pour mettre à jour, il suffit de télécharger la nouvelle version sur le site'],
+      corrections: [] },
+    { version: '1.0.1', plateforme: 'Windows', date: '24 novembre 2026',
+      nouveautes: [],
+      ameliorations: ['Chromium mis à jour en version 156.0.8078.109 (Electron 45.5.0), avec les dernières corrections de sécurité', 'Paramètres → À propos : pour mettre à jour, il suffit de télécharger la nouvelle version sur le site'],
+      corrections: [] },
     { version: '1.0.0', plateforme: 'Windows', date: '10 novembre 2026',
       nouveautes: ['Première version de Sakuri pour Windows : un seul fichier .exe, sans installation', 'Reprend les fonctions de la version Linux 1.3.2 : onglets épinglés, groupes et onglets fermés récemment, favoris et barre de favoris, historique, téléchargements, mode lecture, navigation privée, bloqueur de pubs, extensions, import depuis Firefox, mode clair ou sombre, français et anglais'],
       ameliorations: ['Les boutons réduire, agrandir et fermer sont dessinés par Sakuri dans la rangée d’onglets', 'Données chiffrées avec le chiffrement de Windows', 'Identité Firefox pour Windows lors de la connexion à un compte Google'],
@@ -841,12 +843,12 @@ const SITE = {
   ],
 
   faq: [
-    ['Sakuri est-il disponible sur le Play Store ou un site officiel ?', 'Non. C’est un projet personnel : le fichier Android se télécharge ici, et la version Linux se construit sur ton ordinateur.'],
+    ['Sakuri est-il disponible sur le Play Store ou un site officiel ?', 'Non. C’est un projet personnel : les versions Linux, Windows et Android se téléchargent ici.'],
     ['Puis-je me connecter à mes comptes (Gmail, YouTube, Discord…) ?', 'Oui, comme dans n’importe quel navigateur. Sur Linux, tes données sont chiffrées avec le trousseau de ta session, ce qui protège un disque ou une sauvegarde copiés, pas une session déjà ouverte. Sur Android, la connexion à Google peut être refusée par le moteur du téléphone.'],
     ['La navigation privée me rend-elle anonyme ?', 'Non. Elle ne garde ni historique ni cookies après la fermeture, mais les sites et ton fournisseur d’accès peuvent toujours voir ton activité. Sur Linux, elle utilise une fenêtre à part, avec des cookies isolés. Sur Android, un onglet privé ne garde rien dans l’historique ni dans le cache, mais ses cookies sont partagés avec les autres onglets.'],
     ['Pourquoi mon téléphone affiche-t-il un avertissement à l’installation ?', 'Parce que l’application ne vient pas du Play Store. Autorise l’installation depuis l’application que tu utilises, puis choisis « Installer quand même ».'],
     ['Comment changer de mode clair ou sombre ?', 'Sur Linux comme sur Android, ouvre Paramètres → Apparence et choisis Clair, Sombre ou Automatique. Cela change l’interface de Sakuri, pas les sites que tu visites.'],
-    ['Comment mettre Sakuri à jour ?', 'Sur Android, installe le nouvel APK par-dessus l’ancien. Sur Linux, télécharge le nouveau projet, relance la compilation et remplace l’ancien AppImage : tes favoris et ton historique sont conservés.'],
+    ['Comment mettre Sakuri à jour ?', 'Sur Android, installe le nouvel APK par-dessus l’ancien. Sur Linux et Windows, télécharge la nouvelle version et remplace l’ancien fichier : tes favoris et ton historique sont conservés.'],
     ['Pourquoi la version Android a-t-elle moins de fonctions ?', 'Elle est plus récente et reprend les fonctions de la version Linux au fil des mises à jour. Certaines, comme les extensions, dépendent de ce que le moteur du téléphone permet.'],
     ['Y a-t-il une version Windows ?', 'Oui, depuis le 10 novembre 2026 : Sakuri pour Windows 1.0.0, un seul fichier .exe sans installation, qui reprend les fonctions de la version Linux. Sakuri est d’abord un projet personnel fait pour mon ordinateur sous Linux : la version Windows est donc une première version, moins testée. Elle a sa propre numérotation.'],
     ['Pourquoi Windows affiche-t-il un avertissement quand je lance Sakuri ?', 'Parce que le fichier n’est pas signé numériquement (une signature coûte cher et Sakuri est un projet personnel), et que Windows se méfie des programmes peu connus. Clique sur « Informations complémentaires », puis sur « Exécuter quand même ». Tu peux d’abord comparer l’empreinte SHA-256 du fichier avec celle affichée sur cette page, quand elle y figure.'],
@@ -866,6 +868,29 @@ const SITE = {
      ════════════════════════════════════════════════════════════════ -->
 <script>
 const EN_DICT = {
+  "Téléchargements pour Linux, Windows et Android.": "Downloads for Linux, Windows and Android.",
+  "Sakuri, un navigateur web au parfum de cerisier en fleurs. Téléchargements pour Linux, Windows et Android.": "Sakuri, a web browser with the scent of cherry blossoms. Downloads for Linux, Windows and Android.",
+  "Un navigateur au parfum de cerisier en fleurs. Téléchargements pour Linux, Windows et Android.": "A browser with the scent of cherry blossoms. Downloads for Linux, Windows and Android.",
+  "Sakuri est un projet personnel : les versions Linux, Windows et Android se téléchargent ici, déjà prêtes. Rien à compiler.": "Sakuri is a personal project: the Linux, Windows and Android versions can be downloaded here, ready to use. Nothing to build.",
+  "Télécharger pour Linux": "Download for Linux",
+  "Installer sur Linux": "Install on Linux",
+  "Télécharge le fichier <b>.AppImage</b> : c'est Sakuri en entier, déjà prêt. Rien à compiler, rien à installer.": "Download the <b>.AppImage</b> file: it is all of Sakuri, ready to go. Nothing to build, nothing to install.",
+  "Rends-le exécutable : clic droit → <b>Propriétés</b> → <b>Permissions</b> → coche <b>Exécutable</b> (ou <code class=\"i\">chmod +x Sakuri-*.AppImage</code> dans un terminal).": "Make it executable: right-click → <b>Properties</b> → <b>Permissions</b> → tick <b>Executable</b> (or <code class=\"i\">chmod +x Sakuri-*.AppImage</code> in a terminal).",
+  "Double-clique dessus : Sakuri se lance.": "Double-click it: Sakuri starts.",
+  "Pour mettre à jour, remplace l'ancien AppImage par le nouveau : favoris, historique et réglages sont conservés.": "To update, replace the old AppImage with the new one: bookmarks, history and settings are kept.",
+  "Sur Nobara ou Fedora, si l'AppImage ne démarre pas, installe <code class=\"i\">fuse-libs</code> : <code class=\"i\">sudo dnf install fuse-libs</code>.": "On Nobara or Fedora, if the AppImage does not start, install <code class=\"i\">fuse-libs</code>: <code class=\"i\">sudo dnf install fuse-libs</code>.",
+  "Double-clique sur le fichier <b>.exe</b> qui en sort : il n'y a rien à installer, Sakuri se lance directement.": "Double-click the <b>.exe</b> file that comes out: there is nothing to install, Sakuri starts right away.",
+  "<b>Linux :</b> un PC 64 bits (x86_64). L’AppImage est autonome : rien à installer ni à compiler.": "<b>Linux:</b> a 64-bit PC (x86_64). The AppImage is self-contained: nothing to install or build.",
+  "Les versions Linux et Windows ne sont pas signées : ton système peut afficher un avertissement au premier lancement.": "The Linux and Windows versions are not signed: your system may show a warning the first time you run them.",
+  "Non. C’est un projet personnel : les versions Linux, Windows et Android se téléchargent ici.": "No. It is a personal project: the Linux, Windows and Android versions are downloaded here.",
+  "Sur Android, installe le nouvel APK par-dessus l’ancien. Sur Linux et Windows, télécharge la nouvelle version et remplace l’ancien fichier : tes favoris et ton historique sont conservés.": "On Android, install the new APK over the old one. On Linux and Windows, download the new version and replace the old file: your bookmarks and history are kept.",
+  "Linux se télécharge maintenant déjà prêt : un fichier AppImage, sans compilation": "Linux can now be downloaded ready to use: an AppImage file, no building",
+  "Le guide de compilation Linux est retiré : il n’est plus nécessaire": "The Linux build guide is removed: it is no longer needed",
+  "Étapes d’installation Linux, taille et empreinte SHA-256 de l’AppImage dans les téléchargements": "Linux install steps, AppImage size and SHA-256 fingerprint in the downloads",
+  "Étapes d’installation Windows : le fichier .exe est directement dans le zip": "Windows install steps: the .exe file is directly in the zip",
+  "Sakuri se télécharge maintenant déjà prêt : un fichier AppImage à lancer, plus besoin de compiler": "Sakuri can now be downloaded ready to use: an AppImage file to run, no more building",
+  "Chromium mis à jour en version 156.0.8078.109 (Electron 45.5.0), avec les dernières corrections de sécurité": "Chromium updated to version 156.0.8078.109 (Electron 45.5.0), with the latest security fixes",
+  "Paramètres → À propos : pour mettre à jour, il suffit de télécharger la nouvelle version sur le site": "Settings → About: to update, just download the new version from the website",
   "Barre de favoris : une rangée sous la barre d’adresse avec tes favoris, à activer dans Paramètres → Apparence (ou Ctrl+Maj+B). Un clic ouvre le favori, un clic milieu ou Ctrl+clic l’ouvre dans un nouvel onglet ; ceux qui ne tiennent pas passent dans un bouton « » »": "Bookmarks bar: a row under the address bar with your bookmarks, to turn on in Settings → Appearance (or Ctrl+Shift+B). A click opens the bookmark; a middle-click or Ctrl+click opens it in a new tab; those that don’t fit go into a “»” button",
   "Nouvelle capture de la barre de favoris dans la galerie": "New screenshot of the bookmarks bar in the gallery",
   "Barre de favoris": "Bookmarks bar",
@@ -909,8 +934,6 @@ const EN_DICT = {
   "Fuji (glycine)": "Fuji (wisteria)",
   "Matcha (thé vert)": "Matcha (green tea)",
   "Nuit sur Android": "Night on Android",
-  "Sakuri, un navigateur web au parfum de cerisier en fleurs. Téléchargement Android et Windows, et guide de compilation Linux.": "Sakuri, a web browser with the scent of cherry blossoms. Android and Windows downloads, and Linux build guide.",
-  "Un navigateur au parfum de cerisier en fleurs. Téléchargement Android et Windows, et guide de compilation Linux.": "A browser with the scent of cherry blossoms. Android and Windows downloads, and Linux build guide.",
   "Aller au contenu": "Skip to content",
   "Navigation principale": "Main navigation",
   "Fonctionnalités": "Features",
@@ -974,7 +997,6 @@ const EN_DICT = {
   "Filtrer la galerie": "Filter the gallery",
   "Tout": "All",
   "Prends Sakuri avec toi": "Take Sakuri with you",
-  "Sakuri est un projet personnel : les fichiers Android et Windows se téléchargent directement ici, et la version Linux se construit en quelques minutes.": "Sakuri is a personal project: the Android and Windows files can be downloaded right here, and the Linux version is built in a few minutes.",
   "Mise à jour": "Updated",
   "Taille": "Size",
   "Empreinte SHA-256 du fichier": "SHA-256 fingerprint of the file",
@@ -985,32 +1007,10 @@ const EN_DICT = {
   "Si Play Protect affiche un avertissement, choisis <b>Installer quand même</b> : l'application n'est pas publiée sur le Play Store.": "If Play Protect shows a warning, choose <b>Install anyway</b>: the app is not published on the Play Store.",
   "Pour mettre à jour, installe le nouvel APK par-dessus : favoris et historique restent.": "To update, install the new APK over the old one: bookmarks and history stay.",
   "Android 10 ou plus récent requis. Cette version n'a pas encore d'extensions ni d'import depuis Firefox.": "Android 10 or newer required. This version does not have extensions or Firefox import yet.",
-  "Sakuri se construit soi-même sur ton PC : tu télécharges le projet, une commande crée l'AppImage. Le guide complet est juste en dessous.": "Sakuri builds itself on your PC: you download the project, and one command creates the AppImage. The full guide is right below.",
-  "Guide Linux": "Linux guide",
-  "Compiler Sakuri sur Nobara (KDE Plasma)": "Build Sakuri on Nobara (KDE Plasma)",
-  "Six étapes, avec le terminal Konsole et le gestionnaire de fichiers Dolphin. Compte une dizaine de minutes la première fois.": "Six steps, with the Konsole terminal and the Dolphin file manager. Allow about ten minutes the first time.",
-  "Télécharge le projet": "Download the project",
-  "Clique sur « Télécharger les fichiers du projet » plus haut. Tu obtiens une archive <code class=\"i\">sakuri-linux.zip</code> dans ton dossier Téléchargements.": "Click “Download the project files” above. You get an archive <code class=\"i\">sakuri-linux.zip</code> in your Downloads folder.",
-  "Installe Node.js (une seule fois)": "Install Node.js (just once)",
-  "Sakuri se construit avec Node.js. Ouvre Konsole, colle la commande, puis valide avec ton mot de passe.": "Sakuri is built with Node.js. Open Konsole, paste the command, then confirm with your password.",
   "Copier la commande": "Copy the command",
-  "Décompresse l’archive": "Extract the archive",
-  "Ouvre Dolphin, va dans Téléchargements, fais un clic droit sur l’archive, puis <code class=\"i\">Extraire → Extraire l’archive ici</code>. Un dossier <code class=\"i\">sakuri</code> apparaît.": "Open Dolphin, go to Downloads, right-click the archive, then <code class=\"i\">Extract → Extract archive here</code>. A <code class=\"i\">sakuri</code> folder appears.",
-  "Ouvre un terminal dans le dossier": "Open a terminal in the folder",
-  "Dans Dolphin, ouvre le dossier <code class=\"i\">sakuri</code> puis appuie sur <code class=\"i\">F4</code> : un terminal intégré s’ouvre au bon endroit. Sinon, clic droit dans le dossier → « Ouvrir un terminal ici ».": "In Dolphin, open the <code class=\"i\">sakuri</code> folder then press <code class=\"i\">F4</code>: a built-in terminal opens in the right place. Otherwise, right-click in the folder → “Open terminal here”.",
-  "Lance la compilation": "Start the build",
-  "Colle cette commande. Elle installe ce qu’il faut puis construit l’AppImage : compte quelques minutes et une connexion internet.": "Paste this command. It installs what is needed then builds the AppImage: allow a few minutes and an internet connection.",
-  "À la fin, le terminal affiche « Terminé » avec le chemin du fichier.": "At the end, the terminal prints “Terminé” (Done) with the path of the file.",
-  "Retrouve l’AppImage et lance Sakuri": "Find the AppImage and launch Sakuri",
-  "Le fichier est dans le dossier <code class=\"i\">dist</code> : <code class=\"i\">Sakuri-{v}.AppImage</code>. Lance-le depuis le terminal, ou fais un clic droit → Propriétés → Autorisations → « Est exécutable », puis double-clique.": "The file is in the <code class=\"i\">dist</code> folder: <code class=\"i\">Sakuri-{v}.AppImage</code>. Launch it from the terminal, or right-click → Properties → Permissions → “Is executable”, then double-click.",
   "Si l’AppImage ne démarre pas : sudo dnf install fuse-libs. En dernier recours, ajoute --no-sandbox à la fin de la commande.": "If the AppImage does not start: sudo dnf install fuse-libs. As a last resort, add --no-sandbox at the end of the command.",
-  "Mettre à jour Sakuri": "Update Sakuri",
-  "Télécharge à nouveau <code class=\"i\">sakuri-linux.zip</code> et décompresse-le dans un <b>nouveau dossier</b>.": "Download <code class=\"i\">sakuri-linux.zip</code> again and extract it into a <b>new folder</b>.",
-  "Ouvre un terminal dedans (touche <b>F4</b> dans Dolphin) et lance <code class=\"i\">bash construire.sh</code>.": "Open a terminal in it (<b>F4</b> key in Dolphin) and run <code class=\"i\">bash construire.sh</code>.",
-  "Remplace l'ancien AppImage par le nouveau. Tes favoris, ton historique et tes réglages sont conservés.": "Replace the old AppImage with the new one. Your bookmarks, history and settings are kept.",
   "Configuration requise": "System requirements",
   "<b>Android :</b> Android 10 ou plus récent, quelques Mo d’espace libre.": "<b>Android:</b> Android 10 or newer, a few MB of free space.",
-  "<b>Linux :</b> un PC 64 bits (x86_64), Node.js et npm pour la compilation (le guide l’installe), et quelques centaines de Mo d’espace libre pendant la construction.": "<b>Linux:</b> a 64-bit PC (x86_64), Node.js and npm for the build (the guide installs them), and a few hundred MB of free space during the build.",
   "<b>Testé sur :</b> Nobara (Fedora) avec KDE Plasma. Les autres distributions ne sont pas testées.": "<b>Tested on:</b> Nobara (Fedora) with KDE Plasma. Other distributions have not been tested.",
   "Vérifier un fichier": "Verify a file",
   "Compare l’empreinte affichée ci-dessus avec celle de ton fichier téléchargé. Si elles diffèrent, le fichier a été modifié ou mal téléchargé : ne l’installe pas.": "Compare the fingerprint shown above with the one of your downloaded file. If they differ, the file was modified or badly downloaded: do not install it.",
@@ -1098,7 +1098,6 @@ const EN_DICT = {
   "Je m'inscris": "Sign me up",
   "Questions fréquentes": "Frequently asked questions",
   "Sakuri est-il disponible sur le Play Store ou un site officiel ?": "Is Sakuri available on the Play Store or an official website?",
-  "Non. C’est un projet personnel : le fichier Android se télécharge ici, et la version Linux se construit sur ton ordinateur.": "No. It is a personal project: the Android file downloads here, and the Linux version is built on your computer.",
   "Puis-je me connecter à mes comptes (Gmail, YouTube, Discord…) ?": "Can I sign in to my accounts (Gmail, YouTube, Discord…)?",
   "Oui, comme dans n’importe quel navigateur. Sur Linux, tes données sont chiffrées avec le trousseau de ta session, ce qui protège un disque ou une sauvegarde copiés, pas une session déjà ouverte. Sur Android, la connexion à Google peut être refusée par le moteur du téléphone.": "Yes, like in any browser. On Linux, your data is encrypted with your session’s keyring, which protects a copied disk or backup, not a session that is already open. On Android, signing in to Google may be refused by the phone’s engine.",
   "La navigation privée me rend-elle anonyme ?": "Does private browsing make me anonymous?",
@@ -1108,7 +1107,6 @@ const EN_DICT = {
   "Comment changer de mode clair ou sombre ?": "How do I switch between light and dark mode?",
   "Sur Linux comme sur Android, ouvre Paramètres → Apparence et choisis Clair, Sombre ou Automatique. Cela change l’interface de Sakuri, pas les sites que tu visites.": "On Linux as on Android, open Settings (Paramètres) → Appearance (Apparence) and choose Light, Dark or Automatic. This changes Sakuri’s interface, not the websites you visit.",
   "Comment mettre Sakuri à jour ?": "How do I update Sakuri?",
-  "Sur Android, installe le nouvel APK par-dessus l’ancien. Sur Linux, télécharge le nouveau projet, relance la compilation et remplace l’ancien AppImage : tes favoris et ton historique sont conservés.": "On Android, install the new APK over the old one. On Linux, download the new project, run the build again and replace the old AppImage: your bookmarks and history are kept.",
   "Pourquoi la version Android a-t-elle moins de fonctions ?": "Why does the Android version have fewer features?",
   "Elle est plus récente et reprend les fonctions de la version Linux au fil des mises à jour. Certaines, comme les extensions, dépendent de ce que le moteur du téléphone permet.": "It is more recent and picks up the features of the Linux version over time. Some, like extensions, depend on what the phone’s engine allows.",
   "Comment savoir que le fichier n’a pas été modifié ?": "How do I know the file has not been modified?",
@@ -1141,7 +1139,6 @@ const EN_DICT = {
   "Le logiciel est fourni « en l'état », sans garantie d'aucune sorte, notamment de bon fonctionnement, de disponibilité ou d'adéquation à un usage particulier. Tu l'utilises à tes risques. L'auteur ne peut pas être tenu responsable des pertes de données ou des dommages liés à son usage.": "The software is provided “as is”, without warranty of any kind, including proper operation, availability or fitness for a particular purpose. You use it at your own risk. The author cannot be held responsible for data loss or damage related to its use.",
   "Installation": "Installation",
   "L'application Android n'est pas signée pour le Play Store : ton téléphone peut afficher des avertissements à l'installation.": "The Android app is not signed for the Play Store: your phone may show warnings when installing.",
-  "La version Linux se construit sur ta machine à partir des fichiers du projet.": "The Linux version is built on your machine from the project files.",
   "Ne télécharge Sakuri que depuis ce site ou depuis la personne qui te l'a transmis.": "Only download Sakuri from this site or from the person who passed it to you.",
   "Navigation privée et protection": "Private browsing and protection",
   "Le mode privé de Sakuri n'enregistre pas l'historique et efface les données de la session à sa fermeture. Il ne rend pas anonyme : les sites, ton fournisseur d'accès et ton réseau peuvent toujours voir ton activité.": "Sakuri’s private mode does not record history and erases the session’s data when it closes. It does not make you anonymous: websites, your internet provider and your network can still see your activity.",
@@ -1210,7 +1207,6 @@ const EN_DICT = {
   "Tu as trouvé le message secret de Sakuri. Les cerisiers fleurissent pour toi pendant quelques secondes. 🌸": "You found Sakuri’s secret message. The cherry trees bloom for you for a few seconds. 🌸",
   "Merci !": "Thanks!",
   "Télécharger pour Android": "Download for Android",
-  "Télécharger les fichiers du projet": "Download the project files",
   "Sakuri est un projet personnel, sans lien avec Mozilla, Google ou toute autre entreprise. Les autres marques citées appartiennent à leurs propriétaires. © <span id=\"year\">{y}</span> Sakuri. Sans publicité, sans suivi.": "Sakuri is a personal project, unrelated to Mozilla, Google or any other company. The other brands mentioned belong to their owners. © <span id=\"year\">{y}</span> Sakuri. No ads, no tracking.",
   "Sakuri est-il disponible en anglais ?": "Is Sakuri available in English?",
 };
@@ -1361,13 +1357,12 @@ const EN_DICT = {
   }
   windowsFile();
   autoFacts(SITE.android, 'a-sha', 'a-size');
-  autoFacts(SITE.linux, 'l-sha', null);
   document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
     const txt = $(b.dataset.copy).textContent;
     const done = () => { b.textContent = t('Copié !'); setTimeout(() => { b.textContent = t('Copier'); }, 1800); };
     try { navigator.clipboard.writeText(txt).then(done, () => { b.textContent = t('Sélectionne le texte'); }); } catch (e) { b.textContent = t('Sélectionne le texte'); }
   }));
-  $('l-ver').textContent = 'Linux ' + SITE.linux.version; $('l-v2').textContent = SITE.linux.version; $('l-date').textContent = SITE.linux.date; $('l-btn').href = SITE.linux.fichier;
+  $('l-ver').textContent = 'Linux ' + SITE.linux.version; $('l-v2').textContent = SITE.linux.version; $('l-date').textContent = SITE.linux.date; $('l-btn').href = SITE.linux.fichier; $('l-size').textContent = SITE.linux.taille || '—';
   $('chips').append(el('span', { class: 'chip pl-l' }, el('i'), el('span', { text: 'Linux ' + SITE.linux.version })), el('span', { class: 'chip pl-w' }, el('i'), el('span', { text: 'Windows ' + SITE.windows.version })), el('span', { class: 'chip pl-a' }, el('i'), el('span', { text: 'Android ' + SITE.android.version })));
 
   // ── Légende de la capture d'accueil et points forts ──
@@ -1428,31 +1423,6 @@ const EN_DICT = {
     const r = document.documentElement;
     const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     r.dataset.theme = dark ? 'light' : 'dark';
-  });
-
-  // ── Guide Linux ──
-  const copy = (txt, btn) => {
-    const done = () => { btn.textContent = t('Copié'); setTimeout(() => { btn.textContent = t('Copier'); }, 1600); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => sel(btn)); else sel(btn);
-  };
-  const sel = (btn) => { const r = document.createRange(); r.selectNodeContents(btn.parentElement.querySelector('span.c')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
-  const term = (cmd) => { const t = el('div', { class: 'term' }, el('span', { class: 'pr', text: '$ ' }), el('span', { class: 'c', text: cmd })); const b = el('button', { class: 'copy', type: 'button', text: 'Copier', 'aria-label': 'Copier la commande' }); b.addEventListener('click', () => copy(cmd, b)); t.append(b); return t; };
-  const art = (inner) => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 200 120'); s.setAttribute('role', 'img'); s.innerHTML = inner; return s; };
-  const FILE = '<rect x="70" y="14" width="60" height="78" rx="8" fill="#fff" stroke="#e8789b" stroke-width="3"/><path d="M100 24v10m0 6v10m0 6v10" stroke="#c0275a" stroke-width="5" stroke-dasharray="4 5"/>';
-  const TERM = (txt) => `<rect x="18" y="16" width="164" height="88" rx="10" fill="#2b1a24"/><circle cx="32" cy="28" r="4" fill="#f08aab"/><circle cx="46" cy="28" r="4" fill="#e2d8f4"/><circle cx="60" cy="28" r="4" fill="#d6eadb"/>${txt}`;
-  const steps = [
-    { t: 'Télécharge le projet', d: [`Clique sur « Télécharger les fichiers du projet » plus haut. Tu obtiens une archive `, 'sakuri-linux.zip', ` dans ton dossier Téléchargements.`], ill: FILE + '<text x="100" y="108" text-anchor="middle" font-size="12" fill="#7d6571">.zip</text>' },
-    { t: 'Installe Node.js (une seule fois)', d: ['Sakuri se construit avec Node.js. Ouvre Konsole, colle la commande, puis valide avec ton mot de passe.'], cmd: 'sudo dnf install -y nodejs npm', ill: TERM('<text x="30" y="56" font-size="12" fill="#f08aab" font-family="monospace">$ sudo dnf install</text><text x="30" y="74" font-size="12" fill="#ffe9f1" font-family="monospace">nodejs npm</text>') },
-    { t: 'Décompresse l’archive', d: ['Ouvre Dolphin, va dans Téléchargements, fais un clic droit sur l’archive, puis ', 'Extraire → Extraire l’archive ici', '. Un dossier ', 'sakuri', ' apparaît.'], ill: '<rect x="30" y="30" width="140" height="64" rx="10" fill="#fff" stroke="#e8789b" stroke-width="3"/><path d="M30 42h140" stroke="#e8789b" stroke-width="3"/><rect x="48" y="52" width="46" height="30" rx="5" fill="#ffe3ec" stroke="#c0275a" stroke-width="2"/><text x="108" y="72" font-size="13" fill="#7d6571">sakuri</text>' },
-    { t: 'Ouvre un terminal dans le dossier', d: ['Dans Dolphin, ouvre le dossier ', 'sakuri', ' puis appuie sur ', 'F4', ' : un terminal intégré s’ouvre au bon endroit. Sinon, clic droit dans le dossier → « Ouvrir un terminal ici ».'], ill: TERM('<text x="28" y="56" font-size="10" fill="#f08aab" font-family="monospace">~/Téléchargements/sakuri</text><text x="30" y="76" font-size="12" fill="#ffe9f1" font-family="monospace">$ _</text>') },
-    { t: 'Lance la compilation', d: ['Colle cette commande. Elle installe ce qu’il faut puis construit l’AppImage : compte quelques minutes et une connexion internet.'], cmd: 'bash construire.sh', hint: 'À la fin, le terminal affiche « Terminé » avec le chemin du fichier.', ill: TERM('<text x="30" y="56" font-size="12" fill="#f08aab" font-family="monospace">$ bash construire.sh</text><text x="30" y="76" font-size="12" fill="#d6eadb" font-family="monospace">→ Construction…</text><rect x="30" y="86" width="110" height="8" rx="4" fill="#4a2536"/><rect x="30" y="86" width="70" height="8" rx="4" fill="#f08aab"/>') },
-    { t: 'Retrouve l’AppImage et lance Sakuri', d: [`Le fichier est dans le dossier `, 'dist', ` : `, SITE.linux.appimage, `. Lance-le depuis le terminal, ou fais un clic droit → Propriétés → Autorisations → « Est exécutable », puis double-clique.`], cmd: './dist/' + SITE.linux.appimage, hint: 'Si l’AppImage ne démarre pas : sudo dnf install fuse-libs. En dernier recours, ajoute --no-sandbox à la fin de la commande.', ill: '<rect x="30" y="26" width="140" height="68" rx="10" fill="#fff" stroke="#e8789b" stroke-width="3"/><path d="M30 38h140" stroke="#e8789b" stroke-width="3"/><circle cx="62" cy="66" r="14" fill="#ffe3ec" stroke="#c0275a" stroke-width="2"/><text x="62" y="71" text-anchor="middle" font-size="14" fill="#c0275a">桜</text><text x="86" y="62" font-size="11" fill="#3a2430">Sakuri</text><text x="86" y="77" font-size="11" fill="#7d6571">.AppImage</text>' }
-  ];
-  steps.forEach((s, i) => {
-    const body = el('div', {}, el('h3', { text: s.t }));
-    const p = el('p'); s.d.forEach((part, k) => p.append(k % 2 ? el('code', { class: 'i', text: part }) : document.createTextNode(part)));
-    body.append(p); if (s.cmd) body.append(term(s.cmd)); if (s.hint) body.append(el('p', { class: 'hint', text: s.hint }));
-    $('steps').append(el('div', { class: 'step reveal' }, el('div', { class: 'n', text: String(i + 1) }), body, el('div', { class: 'illu', 'aria-hidden': 'true' }, art(s.ill))));
   });
 
   // ── Nouveautés ──
