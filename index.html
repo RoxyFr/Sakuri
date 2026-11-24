@@ -1,0 +1,1581 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakuri Browser 桜</title>
+<meta name="description" content="Sakuri, un navigateur web au parfum de cerisier en fleurs. Téléchargement Android et Windows, et guide de compilation Linux.">
+<meta name="theme-color" content="#fff7fa">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sakuri Browser 桜">
+<meta property="og:description" content="Un navigateur au parfum de cerisier en fleurs. Téléchargement Android et Windows, et guide de compilation Linux.">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 28 28'%3E%3Cg fill='%23ffe3ec' stroke='%23c2386f' stroke-width='1'%3E%3Cpath id='p' d='M0-2C-8-4-9-12-4-13.500L0-10.500 4-13.500C9-12 8-4 0-2Z'/%3E%3Cuse href='%23p' transform='rotate(72)'/%3E%3Cuse href='%23p' transform='rotate(144)'/%3E%3Cuse href='%23p' transform='rotate(216)'/%3E%3Cuse href='%23p' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2.200' fill='%23c2386f'/%3E%3C/svg%3E">
+<style>
+/* ───────── Identité : Hanami ─────────
+   Une colonne centrée, sections aérées, accent rose Sakura,
+   boutons rouge cerisier, détails violet Fuji. Polices système : aucune requête externe. */
+:root {
+  --bg: #fff7fa;
+  --bg2: #fdeaf1;
+  --surface: #ffffff;
+  --fg: #3a2430;
+  --muted: #7d6571;
+  --line: #f1d3de;
+  --sakura: #e8789b;
+  --sakura-soft: #ffe3ec;
+  --cherry: #c0275a;
+  --cherry-fg: #ffffff;
+  --link: #b02a5d;
+  --fuji: #8a6cc4;
+  --fuji-soft: #ece5f8;
+  --shadow: 0 10px 30px rgba(192, 39, 90, .12);
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", "Iowan Old Style", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", "Noto Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1117; --bg2: #22161e; --surface: #2a1b24; --fg: #f8e9ef; --muted: #c0a5b2; --line: #43283a;
+    --sakura: #f08aab; --sakura-soft: #4a2536; --cherry: #e0507f; --cherry-fg: #1a1117; --link: #f59ab8;
+    --fuji: #b79df0; --fuji-soft: #33284a; --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1a1117; --bg2: #22161e; --surface: #2a1b24; --fg: #f8e9ef; --muted: #c0a5b2; --line: #43283a;
+  --sakura: #f08aab; --sakura-soft: #4a2536; --cherry: #e0507f; --cherry-fg: #1a1117; --link: #f59ab8;
+  --fuji: #b79df0; --fuji-soft: #33284a; --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 17px/1.65 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--fuji); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(28px, 5vw, 38px); }
+h3 { font-size: 20px; }
+p { margin: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+#petals { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+header.top, main, footer { position: relative; z-index: 1; }
+
+/* ───────── Navigation ───────── */
+header.top {
+  position: sticky; top: 0; z-index: 20;
+  margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); font: 700 21px var(--serif); }
+.brand svg { width: 30px; height: 30px; }
+.brand .k { color: var(--sakura); font-size: 18px; }
+nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+nav a { display: block; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; }
+nav a:hover { background: var(--sakura-soft); color: var(--fg); }
+nav a.dl { background: var(--cherry); color: var(--cherry-fg); font-weight: 700; }
+nav a.dl:hover { background: var(--cherry); filter: brightness(1.08); }
+
+/* ───────── Sections ───────── */
+main { display: flex; flex-direction: column; gap: 110px; padding-block: 48px 90px; }
+.sec-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; max-width: 62ch; }
+.eyebrow { color: var(--fuji); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .12em; }
+.sec-head p { color: var(--muted); }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in, .no-js .reveal { opacity: 1; transform: none; }
+
+/* ───────── Hero ───────── */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(40px, 7.5vw, 68px); margin: 14px 0 18px; }
+.hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--cherry), var(--sakura)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .kanji { color: var(--sakura); }
+.lead { font-size: 19px; color: var(--muted); max-width: 46ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font: 700 16px var(--sans); text-decoration: none; border: 2px solid var(--cherry); cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.btn.primary { background: var(--cherry); color: var(--cherry-fg); }
+.btn.ghost { background: transparent; color: var(--link); border-color: var(--sakura); }
+.btn svg { width: 20px; height: 20px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--sakura-soft); color: var(--link); }
+.chip.v { background: var(--fuji-soft); color: var(--fuji); }
+.chip.s { background: var(--line); color: var(--fg); }
+.pl-l { --pc: #d9822b; } .pl-w { --pc: #3b82c4; } .pl-a { --pc: #3f9a73; }
+.chip.pl-l, .chip.pl-w, .chip.pl-a, .badge.pl-l, .badge.pl-w, .badge.pl-a { background: color-mix(in srgb, var(--pc) 20%, var(--surface)); color: color-mix(in srgb, var(--pc) 62%, var(--fg)); }
+.btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+#w-hash[hidden] { display: none; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+.stage { position: relative; min-width: 0; }
+.hero-shot { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.hero-shot img { display: block; width: 100%; height: auto; transition: transform .35s ease; }
+.hero-shot:hover img { transform: translateY(-4px); }
+.stage figcaption { margin-top: 4px; font-size: 13px; color: var(--muted); text-align: center; }
+
+.points { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 8px; }
+.point { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.point h3 { font-size: 19px; }
+.point p { color: var(--muted); font-size: 15.5px; }
+.point .ic { width: 44px; height: 44px; border-radius: 14px; background: var(--fuji-soft); color: var(--fuji); display: grid; place-items: center; }
+.point .ic svg { width: 22px; height: 22px; }
+
+.phones { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 36px; align-items: center; }
+.phones .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.phones .row button { padding: 0; border: 0; background: none; cursor: zoom-in; min-width: 0; }
+.phones .row img { display: block; width: 100%; height: auto; transition: transform .3s; }
+.phones .row button:nth-child(2) img { transform: translateY(18px); }
+.phones .row button:hover img { transform: translateY(-4px); }
+.phones .row button:nth-child(2):hover img { transform: translateY(12px); }
+.phones .actions { margin-top: 22px; }
+.phones p { color: var(--muted); }
+
+.tools { display: flex; align-items: center; gap: 10px; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); padding: 2px; }
+.lang button { font: 700 13px var(--sans); letter-spacing: .04em; min-width: 38px; height: 34px; padding: 0 10px; border: 0; border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--cherry); color: var(--cherry-fg); }
+.theme-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; display: grid; place-items: center; }
+.theme-btn svg { width: 20px; height: 20px; }
+
+/* ───────── Fonctionnalités ───────── */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; transition: transform .25s, box-shadow .25s; }
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.card .ic { width: 44px; height: 44px; border-radius: 14px; background: var(--sakura-soft); display: grid; place-items: center; color: var(--cherry); }
+.card .ic svg { width: 22px; height: 22px; }
+.card p { color: var(--muted); font-size: 15.5px; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+.badge { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--sakura-soft); color: var(--link); }
+/* Une couleur par système, la même partout (pastilles, cartes, journal) : Linux rose, Windows vert, Android violet */
+.note { margin-top: 20px; color: var(--muted); font-size: 14.5px; }
+
+/* ───────── Galerie ───────── */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.tabs button { font: 600 14.5px var(--sans); padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--cherry); color: var(--cherry-fg); border-color: var(--cherry); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.shot { position: relative; padding: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; cursor: zoom-in; background: var(--surface); text-align: left; font: inherit; color: inherit; }
+.shot:hover { box-shadow: var(--shadow); }
+.shot .art, .shot .imgbox { aspect-ratio: 16 / 10; display: grid; place-items: center; background: linear-gradient(135deg, var(--sakura-soft), var(--fuji-soft)); color: var(--sakura); font: 700 64px var(--serif); max-width: 100%; }
+.shot.phone .art, .shot.phone .imgbox { aspect-ratio: 4 / 5; }
+.shot .imgbox { display: grid; place-items: center; background: linear-gradient(135deg, var(--sakura-soft), var(--fuji-soft)); padding: 12px; max-width: 100%; overflow: hidden; }
+.shot img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.shot .cap { padding: 12px 16px; display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; }
+.shot .cap small { color: var(--muted); }
+dialog { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); width: 100%; }
+dialog::backdrop { background: rgba(40, 14, 28, .72); }
+.lb { background: var(--surface); border-radius: 18px; overflow: hidden; }
+.lb .art, .lb .imgbox { display: grid; place-items: center; width: 100%; max-height: 74vh; object-fit: contain; aspect-ratio: 16 / 10; background: linear-gradient(135deg, var(--sakura-soft), var(--fuji-soft)); color: var(--sakura); font: 700 110px var(--serif); }
+.lb .imgbox { padding: 14px; }
+.lb .imgbox img { max-width: 100%; max-height: 70vh; width: auto; height: auto; }
+.lb .meta { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.lb button { font: 700 15px var(--sans); padding: 8px 18px; border-radius: 999px; border: 0; background: var(--cherry); color: var(--cherry-fg); cursor: pointer; }
+
+/* ───────── Téléchargements ───────── */
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.panel header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.facts div:nth-child(2) { grid-column: 1 / -1; order: 3; } /* la date, plus longue, prend toute la largeur sous la version et la taille */
+.facts div { min-width: 0; background: var(--bg); border-radius: 12px; padding: 10px 12px; }
+.facts dt { white-space: nowrap; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.facts dd { white-space: nowrap; margin: 2px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.panel ol, .panel ul.plain { margin: 0; padding-left: 22px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; font-size: 15.5px; }
+.panel ol b { color: var(--fg); }
+.warn { background: var(--fuji-soft); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; color: var(--fg); }
+
+.linux { margin-top: 56px; }
+.steps { display: flex; flex-direction: column; gap: 16px; counter-reset: s; }
+.step { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 220px); gap: 20px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+.step .n { width: 48px; height: 48px; border-radius: 50%; background: var(--cherry); color: var(--cherry-fg); display: grid; place-items: center; font: 700 22px var(--serif); }
+.step h3 { margin-bottom: 6px; }
+.step p { color: var(--muted); font-size: 15.5px; }
+.step .illu { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; place-items: center; min-height: 100px; color: var(--sakura); }
+.step .illu svg { width: 100%; max-width: 190px; height: auto; }
+.term { position: relative; margin-top: 10px; background: #2b1a24; color: #ffe9f1; border-radius: 12px; padding: 12px 56px 12px 14px; font: 14px/1.5 var(--mono); overflow-x: auto; white-space: pre; }
+.term .pr { color: #f08aab; user-select: none; }
+.copy { position: absolute; top: 8px; right: 8px; font: 600 12px var(--sans); padding: 4px 10px; border-radius: 999px; border: 0; background: #f08aab; color: #2b1a24; cursor: pointer; }
+.hint { margin-top: 10px; font-size: 14px; color: var(--muted); }
+code.i { font: 14px var(--mono); background: var(--sakura-soft); color: var(--link); padding: 1px 6px; border-radius: 6px; }
+
+/* ───────── Nouveautés ───────── */
+.news { display: flex; flex-direction: column; gap: 18px; }
+.rel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; }
+.rel .when { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.rel .when .v { font: 700 28px var(--serif); }
+.rel .when time { color: var(--muted); font-size: 14.5px; }
+.rel h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--fuji); }
+.rel ul { margin: 0 0 14px; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.rel ul:last-child { margin-bottom: 0; }
+.rel[hidden] { display: none; }
+.rel.latest { border-color: var(--cherry); }
+.rel .badge { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--cherry); color: var(--cherry-fg); }
+.rel .none { color: var(--muted); margin: 0 0 14px; }
+
+/* ───────── Infolettre ───────── */
+.letter { background: linear-gradient(135deg, var(--sakura-soft), var(--fuji-soft)); border-radius: 24px; padding: 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.letter p { color: var(--muted); }
+.letter form { display: flex; gap: 10px; flex-wrap: wrap; }
+.letter input { flex: 1; min-width: 200px; height: 48px; border-radius: 24px; border: 2px solid var(--sakura); background: var(--surface); color: var(--fg); padding: 0 20px; font: 16px var(--sans); }
+.letter .msg { flex-basis: 100%; font-size: 14.5px; color: var(--fg); min-height: 22px; }
+
+/* ───────── FAQ ───────── */
+.faq { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 0 20px; }
+.faq summary { cursor: pointer; padding: 16px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 14px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "＋"; color: var(--sakura); }
+.faq details[open] summary::after { content: "－"; }
+.faq details p { padding-bottom: 16px; color: var(--muted); }
+
+/* ───────── Pied de page ───────── */
+footer { border-top: 1px solid var(--line); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 40px max(16px, env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: var(--bg2); }
+.foot { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+.foot h4 { margin: 0 0 10px; font: 700 13px var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.foot a { text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+.mascot { width: 64px; height: 64px; margin-bottom: 8px; }
+.legal-note { margin-top: 28px; font-size: 13.5px; color: var(--muted); max-width: 80ch; }
+
+#top-btn { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 30; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--cherry); color: var(--cherry-fg); box-shadow: var(--shadow); cursor: pointer; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--cherry); color: var(--cherry-fg); padding: 10px 16px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+.skip:focus { top: 12px; }
+.hash { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--muted); }
+.hash code { display: block; word-break: break-all; font: 12.5px/1.5 var(--mono); background: var(--bg); border-radius: 10px; padding: 8px 10px; color: var(--fg); user-select: all; }
+.hash button { align-self: flex-start; font: inherit; font-weight: 600; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--link); cursor: pointer; }
+.reqs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 20px; align-items: start; }
+.reqs ul { margin: 0; padding-left: 20px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; font-size: 15.5px; }
+.reqs ul b { color: var(--fg); }
+.noscript { background: var(--sakura-soft); color: var(--fg); padding: 18px; border-radius: 16px; margin: 24px auto; max-width: 720px; }
+@media print {
+  .top, #top-btn, canvas, .tools, .letter, .reveal-hide, dialog, #secret { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; }
+}
+#top-btn.show { opacity: 1; pointer-events: auto; }
+#top-btn svg { width: 22px; height: 22px; }
+
+/* ───────── Pages légales ───────── */
+.legal { display: none; max-width: 760px; margin: 0 auto; }
+.legal.show { display: block; }
+.legal h1 { font-size: clamp(32px, 6vw, 46px); margin: 12px 0 8px; }
+.legal .maj { color: var(--muted); font-size: 14.5px; margin-bottom: 28px; }
+.legal h2 { font-size: 22px; margin: 28px 0 8px; }
+.legal p, .legal li { color: var(--fg); }
+.legal ul { padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.legal .back { display: inline-flex; gap: 8px; align-items: center; text-decoration: none; font-weight: 600; }
+#home { display: contents; }
+body.on-legal #home { display: none; }
+
+/* ───────── Secret Konami ───────── */
+#secret { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: rgba(40, 14, 28, .62); padding: 24px; }
+#secret.show { display: grid; }
+#secret div { background: var(--surface); border-radius: 24px; padding: 36px; max-width: 460px; text-align: center; box-shadow: var(--shadow); }
+#secret .big { font: 700 72px var(--serif); color: var(--sakura); line-height: 1; }
+#secret h2 { margin: 10px 0; }
+#secret p { color: var(--muted); margin-bottom: 18px; }
+
+@media (max-width: 820px) {
+  .hero, .letter, .foot { grid-template-columns: minmax(0, 1fr); }
+  .step { grid-template-columns: 48px minmax(0, 1fr); }
+  .step .illu { grid-column: 1 / -1; }
+  .rel { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .phones { grid-template-columns: minmax(0, 1fr); }
+  main { gap: 80px; }
+}
+@media (max-width: 640px) {
+  /* En-tête compact : logo et bouton de thème sur la 1re ligne, menu défilant sur la 2e (avant : 3 lignes qui mangeaient l'écran). */
+  header.top .wrap { gap: 4px 12px; }
+  header.top .brand { order: 1; }
+  header.top .tools { order: 2; }
+  header.top nav { order: 3; flex: 1 0 100%; overflow-x: auto; scrollbar-width: none; margin: 0 -4px; }
+  header.top nav::-webkit-scrollbar { display: none; }
+  header.top nav ul { flex-wrap: nowrap; }
+  header.top nav a { white-space: nowrap; padding: 6px 12px; }
+  .term { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .btn, .card { transition: none; }
+}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- Symboles réutilisés : pour changer le logo, modifie #logo ci-dessous -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="petal" d="M0 -2 C-8 -4 -9 -12 -4 -13.5 L0 -10.5 L4 -13.5 C9 -12 8 -4 0 -2 Z"/>
+    <symbol id="logo" viewBox="-14 -14 28 28">
+      <g fill="#ffe3ec" stroke="#c2386f" stroke-width="1">
+        <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+      </g>
+      <circle r="2.2" fill="#c2386f"/>
+    </symbol>
+    <symbol id="mascot" viewBox="-14 -14 28 28">
+      <g fill="#ffe3ec" stroke="#c2386f" stroke-width=".9">
+        <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+      </g>
+      <circle r="5.2" fill="#fff4f8" stroke="#c2386f" stroke-width=".7"/>
+      <circle cx="-1.8" cy="-.6" r=".7" fill="#3a2430"/><circle cx="1.8" cy="-.6" r=".7" fill="#3a2430"/>
+      <path d="M-1.6 1.2 Q0 2.8 1.6 1.2" fill="none" stroke="#c2386f" stroke-width=".6" stroke-linecap="round"/>
+      <circle cx="-3.2" cy="1" r=".9" fill="#f6a9c0" opacity=".8"/><circle cx="3.2" cy="1" r=".9" fill="#f6a9c0" opacity=".8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#accueil"><svg aria-hidden="true"><use href="#logo"/></svg>Sakuri <span class="k" lang="ja">桜</span></a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#nouveautes">Nouveautés</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="dl" href="#telechargements">Télécharger</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+    <div class="lang" id="lang" role="group" aria-label="Langue">
+      <button type="button" data-l="fr" lang="fr" aria-label="Français">FR</button><button type="button" data-l="en" lang="en" aria-label="English">EN</button>
+    </div>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Changer de thème : clair ou sombre" title="Clair / sombre">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg>
+    </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="contenu" tabindex="-1">
+<noscript><div class="noscript"><p><b>Sakuri Browser 桜</b> : un navigateur au parfum de cerisier en fleurs, pour Linux, Windows et Android.</p><p>Ce site a besoin de JavaScript pour s’afficher. Tu peux quand même télécharger directement : <a href="telechargements/Sakuri.apk">Sakuri.apk (Android)</a> · <a href="https://github.com/RoxyFr/sakuri/releases/download/windows-1.0.0/sakuri-windows.zip">sakuri-windows.zip (Windows)</a> · <a href="telechargements/sakuri-linux.zip">sakuri-linux.zip (Linux, projet à compiler)</a>.</p><p lang="en">English: Sakuri Browser is a browser with the scent of cherry blossoms, for Linux, Windows and Android. This site needs JavaScript to display; you can still download directly with the links above.</p></div></noscript>
+<div id="home">
+
+  <section class="hero" id="accueil">
+    <div>
+      <span class="eyebrow">Navigateur web · Linux, Windows &amp; Android</span>
+      <h1>Sakuri <em>Browser</em> <span class="kanji" lang="ja">桜</span></h1>
+      <p class="lead">Un navigateur au parfum de cerisier en fleurs. Doux à regarder, rapide à utiliser, avec ses propres protections intégrées.</p>
+      <div class="actions">
+        <a class="btn primary" href="#fonctionnalites">Découvrir Sakuri</a>
+        <a class="btn ghost" href="#telechargements">Accès aux téléchargements</a>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <figure class="stage" style="margin:0">
+      <button class="hero-shot" id="hero-shot" type="button" aria-label="Agrandir la capture d'écran">
+        <img src="images/linux-accueil.webp" width="1600" height="950" alt="Sakuri sur Linux : page d'accueil rose avec une branche de cerisier, onglets en haut et accès rapides" fetchpriority="high">
+      </button>
+      <figcaption id="hero-cap"></figcaption>
+    </figure>
+  </section>
+
+  <section id="points" class="reveal" aria-label="Points forts">
+    <div class="points" id="points-list"></div>
+  </section>
+
+  <section id="fonctionnalites" class="reveal">
+    <div class="sec-head">
+      <span class="eyebrow">Fonctionnalités</span>
+      <h2>Ce que Sakuri sait faire</h2>
+      <p>Uniquement ce qui fonctionne aujourd'hui. Chaque carte indique sur quelle version la fonction est disponible.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="note">La version Android est plus légère : elle reprend les fonctions de la version Linux au fil des mises à jour. Les extensions, l’import Firefox et le chiffrement des données ne sont pas encore dessus.</p>
+  </section>
+
+  <section class="phones reveal" id="android-apercu">
+    <div>
+      <span class="eyebrow">Sur ton téléphone</span>
+      <h2 style="margin:8px 0 12px">Sakuri aussi sur Android</h2>
+      <p>La même douceur rose, pensée pour le pouce : onglets en cartes, menu en bas, favoris, historique et téléchargements. Onglets privés, bloqueur de pubs, mode lecture et mode sombre.</p>
+      <div class="actions"><a class="btn primary" href="#android">Télécharger l'APK</a></div>
+    </div>
+    <div class="row" id="phone-row"></div>
+  </section>
+
+  <section id="galerie" class="reveal">
+    <div class="sec-head">
+      <span class="eyebrow">Galerie</span>
+      <h2>Un aperçu de l'interface</h2>
+      <p>Clique sur une image pour l'agrandir. Ces images sont des rendus de l'interface réelle de Sakuri, avec des données d'exemple.</p>
+    </div>
+    <div class="tabs" id="gtabs" role="group" aria-label="Filtrer la galerie"></div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section id="telechargements" class="reveal">
+    <div class="sec-head">
+      <span class="eyebrow">Téléchargements</span>
+      <h2>Prends Sakuri avec toi</h2>
+      <p>Sakuri est un projet personnel : les fichiers Android et Windows se téléchargent directement ici, et la version Linux se construit en quelques minutes.</p>
+    </div>
+    <div class="dl-grid">
+      <article class="panel" id="android">
+        <header><h3>Android</h3><span class="chip pl-a"><i></i><span id="a-ver"></span></span></header>
+        <dl class="facts">
+          <div><dt>Version</dt><dd id="a-v2"></dd></div>
+          <div><dt>Mise à jour</dt><dd id="a-date"></dd></div>
+          <div><dt>Taille</dt><dd id="a-size"></dd></div>
+        </dl>
+        <a class="btn primary" id="a-btn" href="#" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+          Télécharger pour Android
+        </a>
+        <div class="hash"><span>Empreinte SHA-256 du fichier</span><code id="a-sha"></code><button type="button" data-copy="a-sha">Copier</button></div>
+        <h3 style="font-size:17px">Installer sur le téléphone</h3>
+        <ol>
+          <li>Télécharge le fichier <code class="i">Sakuri.apk</code> depuis le téléphone, ou envoie-le dessus.</li>
+          <li>Ouvre-le. Si Android le demande, <b>autorise l'installation</b> depuis l'application utilisée (Chrome, Fichiers…).</li>
+          <li>Si Play Protect affiche un avertissement, choisis <b>Installer quand même</b> : l'application n'est pas publiée sur le Play Store.</li>
+          <li>Pour mettre à jour, installe le nouvel APK par-dessus : favoris et historique restent.</li>
+        </ol>
+        <p class="warn">Android 10 ou plus récent requis. Cette version n'a pas encore d'extensions ni d'import depuis Firefox.</p>
+      </article>
+
+      <article class="panel" id="windows">
+        <header><h3>Windows</h3><span class="chip pl-w"><i></i><span id="w-ver"></span></span></header>
+        <dl class="facts">
+          <div><dt>Version</dt><dd id="w-v2"></dd></div>
+          <div><dt>Mise à jour</dt><dd id="w-date"></dd></div>
+          <div><dt>Taille</dt><dd id="w-size"></dd></div>
+        </dl>
+        <a class="btn primary" id="w-btn" href="#" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+          <span id="w-btn-t">Télécharger pour Windows</span>
+        </a>
+        <div class="hash" id="w-hash" hidden><span>Empreinte SHA-256 du fichier</span><code id="w-sha"></code><button type="button" data-copy="w-sha">Copier</button></div>
+        <h3 style="font-size:17px">Installer sur Windows</h3>
+        <ol>
+          <li>Télécharge <b>sakuri-windows.zip</b> et décompresse-le (clic droit → Extraire tout) dans un dossier de ton choix (Documents, Bureau…).</li>
+          <li>Ouvre le dossier <b>dist</b> : le fichier <b>.exe</b> est dedans. Double-clique dessus : il n'y a rien à installer, Sakuri se lance directement.</li>
+          <li>Si Windows affiche « Windows a protégé votre ordinateur » (SmartScreen), clique sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b> : le fichier n'est pas signé.</li>
+          <li>Pour mettre à jour, remplace l'ancien .exe par le nouveau : favoris, historique et réglages sont conservés.</li>
+        </ol>
+        <p class="warn">Windows 10 ou plus récent, 64 bits. C'est une première version, moins testée que celle de Linux : des défauts sont possibles.</p>
+      </article>
+
+      <article class="panel" id="linux-dl">
+        <header><h3>Linux</h3><span class="chip pl-l"><i></i><span id="l-ver"></span></span></header>
+        <dl class="facts">
+          <div><dt>Version</dt><dd id="l-v2"></dd></div>
+          <div><dt>Mise à jour</dt><dd id="l-date"></dd></div>
+          <div><dt>Format</dt><dd>AppImage</dd></div>
+        </dl>
+        <a class="btn primary" id="l-btn" href="#" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+          Télécharger les fichiers du projet
+        </a>
+        <div class="hash"><span>Empreinte SHA-256 du fichier</span><code id="l-sha"></code><button type="button" data-copy="l-sha">Copier</button></div>
+        <p class="warn">Sakuri se construit soi-même sur ton PC : tu télécharges le projet, une commande crée l'AppImage. Le guide complet est juste en dessous.</p>
+      </article>
+    </div>
+
+    <div class="linux" id="linux">
+      <div class="sec-head">
+        <span class="eyebrow">Guide Linux</span>
+        <h2>Compiler Sakuri sur Nobara (KDE Plasma)</h2>
+        <p>Six étapes, avec le terminal Konsole et le gestionnaire de fichiers Dolphin. Compte une dizaine de minutes la première fois.</p>
+      </div>
+      <div class="steps" id="steps"></div>
+      <div class="panel" style="margin-top:20px">
+        <h3>Mettre à jour Sakuri</h3>
+        <ol>
+          <li>Télécharge à nouveau <code class="i">sakuri-linux.zip</code> et décompresse-le dans un <b>nouveau dossier</b>.</li>
+          <li>Ouvre un terminal dedans (touche <b>F4</b> dans Dolphin) et lance <code class="i">bash construire.sh</code>.</li>
+          <li>Remplace l'ancien AppImage par le nouveau. Tes favoris, ton historique et tes réglages sont conservés.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="reqs" id="configuration">
+      <div class="panel">
+        <h3>Configuration requise</h3>
+        <ul>
+          <li><b>Android :</b> Android 10 ou plus récent, quelques Mo d’espace libre.</li>
+          <li><b>Windows :</b> Windows 10 ou plus récent, 64 bits. Le fichier est autonome : rien à installer, pas besoin de Node.js.</li>
+          <li><b>Linux :</b> un PC 64 bits (x86_64), Node.js et npm pour la compilation (le guide l’installe), et quelques centaines de Mo d’espace libre pendant la construction.</li>
+          <li><b>Testé sur :</b> Nobara (Fedora) avec KDE Plasma. Les autres distributions ne sont pas testées.</li>
+        </ul>
+      </div>
+      <div class="panel" id="verifier">
+        <h3>Vérifier un fichier</h3>
+        <p style="margin:0;color:var(--muted);font-size:15.5px">Compare l’empreinte affichée ci-dessus avec celle de ton fichier téléchargé. Si elles diffèrent, le fichier a été modifié ou mal téléchargé : ne l’installe pas.</p>
+        <p style="margin:0;color:var(--muted);font-size:15.5px">Sur Linux, dans un terminal : <code class="i">sha256sum Sakuri.apk</code></p>
+        <p style="margin:0;color:var(--muted);font-size:15.5px"><span>Sur Windows, dans PowerShell :</span> <code class="i" id="w-cmd"></code></p>
+      </div>
+      <div class="panel" id="desinstaller">
+        <h3>Désinstaller et supprimer tes données</h3>
+        <ul>
+          <li><b>Android :</b> appui long sur l’icône de Sakuri → Désinstaller. Les favoris et l’historique sont supprimés avec l’application.</li>
+          <li><b>Windows :</b> supprime le fichier .exe. Pour effacer aussi tes données, supprime le dossier <code class="i">%APPDATA%\Sakuri</code> (favoris, historique, réglages).</li>
+          <li><b>Linux :</b> supprime le fichier AppImage. Pour effacer aussi tes données, supprime le dossier <code class="i">~/.config/Sakuri</code> (favoris, historique, réglages).</li>
+          <li>Avant de désinstaller, tu peux aussi effacer tes données depuis Paramètres → Effacer les données de navigation.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="nouveautes" class="reveal">
+    <div class="sec-head">
+      <span class="eyebrow">Nouveautés</span>
+      <h2>Changelog</h2>
+      <p>Linux, Windows, Android et site : la version la plus récente est en haut.</p>
+    </div>
+    <div class="tabs" id="ntabs" role="group" aria-label="Filtrer le journal des versions"></div>
+    <div class="news" id="news"></div>
+  </section>
+
+  <section class="letter reveal" id="actus">
+    <div>
+      <span class="eyebrow">Actualités</span>
+      <h2 style="margin:8px 0 10px">Suis les nouveautés de Sakuri</h2>
+      <p>Reçois un message à chaque nouvelle version.</p>
+    </div>
+    <form id="letter" novalidate>
+      <label for="mail" style="position:absolute;left:-9999px">Adresse e-mail</label>
+      <input id="mail" type="email" placeholder="ton@adresse.fr" autocomplete="email">
+      <button class="btn primary" type="submit">Je m'inscris</button>
+      <p class="msg" id="letter-msg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="faq" class="reveal">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions fréquentes</h2>
+    </div>
+    <div class="faq" id="faqs"></div>
+  </section>
+
+</div>
+
+<!-- ───────── Pages légales (affichées via l'adresse #confidentialite, etc.) ───────── -->
+<article class="legal" id="confidentialite">
+  <a class="back" href="#accueil">← Retour au site</a>
+  <h1>Déclaration de confidentialité</h1>
+  <p class="maj">Dernière mise à jour : 5 novembre 2026</p>
+  <p>Ce site présente Sakuri Browser, un projet personnel. Il est conçu pour collecter le moins de données possible : aucune.</p>
+  <h2>Ce que le site ne fait pas</h2>
+  <ul><li>Aucun cookie, aucun traceur, aucune publicité.</li><li>Aucun outil de mesure d'audience.</li><li>Aucune police, image ni script chargés depuis un autre site : tout est dans la page.</li></ul>
+  <h2>Formulaire d'actualités</h2>
+  <p id="letter-privacy">Le champ d'inscription aux actualités n'est pas relié à un service d'envoi. Dans cette version, l'adresse saisie n'est ni enregistrée ni transmise.</p>
+  <h2>Le navigateur Sakuri</h2>
+  <p>Sakuri garde tes favoris, ton historique et tes réglages sur ton appareil, et n'envoie rien à un serveur de Sakuri. Sur Linux, ces fichiers sont chiffrés avec le trousseau de ta session quand il est disponible. Les sites que tu visites, eux, ont leurs propres règles.</p>
+  <h2>Contact</h2>
+  <p>Pour toute question sur cette déclaration, contacte l'auteur du site.</p>
+</article>
+
+<article class="legal" id="conditions">
+  <a class="back" href="#accueil">← Retour au site</a>
+  <h1>Conditions d'utilisation</h1>
+  <p class="maj">Dernière mise à jour : 5 novembre 2026</p>
+  <p>En téléchargeant ou en utilisant Sakuri Browser, tu acceptes les conditions suivantes.</p>
+  <h2>Un projet personnel</h2>
+  <p>Sakuri est un navigateur créé à titre personnel. Il n'est pas un produit commercial et n'est pas publié sur une boutique d'applications.</p>
+  <h2>Fourni tel quel</h2>
+  <p>Le logiciel est fourni « en l'état », sans garantie d'aucune sorte, notamment de bon fonctionnement, de disponibilité ou d'adéquation à un usage particulier. Tu l'utilises à tes risques. L'auteur ne peut pas être tenu responsable des pertes de données ou des dommages liés à son usage.</p>
+  <h2>Installation</h2>
+  <ul><li>L'application Android n'est pas signée pour le Play Store : ton téléphone peut afficher des avertissements à l'installation.</li><li>La version Linux se construit sur ta machine à partir des fichiers du projet.</li><li>Ne télécharge Sakuri que depuis ce site ou depuis la personne qui te l'a transmis.</li></ul>
+  <h2>Navigation privée et protection</h2>
+  <p>Le mode privé de Sakuri n'enregistre pas l'historique et efface les données de la session à sa fermeture. Il ne rend pas anonyme : les sites, ton fournisseur d'accès et ton réseau peuvent toujours voir ton activité.</p>
+  <h2>Ce que tu t'engages à ne pas faire</h2>
+  <ul><li>Utiliser Sakuri pour des activités illégales.</li><li>Présenter Sakuri comme un produit d'une autre entreprise ou comme officiel.</li></ul>
+  <h2>Composants tiers</h2>
+  <p>Sakuri s'appuie sur des logiciels libres, dont Electron et Chromium sur Linux et Windows et le moteur WebView d'Android. Leurs licences respectives s'appliquent à ces composants.</p>
+  <h2>Modifications</h2>
+  <p>Ces conditions peuvent changer. La date de mise à jour indique la dernière révision.</p>
+</article>
+
+<article class="legal" id="cookies">
+  <a class="back" href="#accueil">← Retour au site</a>
+  <h1>Politique relative aux cookies</h1>
+  <p class="maj">Dernière mise à jour : 5 novembre 2026</p>
+  <p>Ce site n'utilise aucun cookie et ne stocke aucune information sur ton appareil. Il n'y a donc rien à accepter ni à refuser.</p>
+  <h2>Dans le navigateur Sakuri</h2>
+  <p>Les sites que tu visites avec Sakuri peuvent déposer leurs propres cookies, comme dans tout navigateur. Tu peux les supprimer à tout moment : Paramètres → Effacer les données de navigation.</p>
+  <ul><li>En navigation privée sur Linux et Windows, les cookies sont isolés et supprimés à la fermeture de la fenêtre.</li><li>Sur Android, un onglet privé ne garde ni historique ni cache, mais les cookies sont partagés avec les autres onglets : ils restent jusqu'à ce que tu les effaces dans Paramètres.</li></ul>
+</article>
+
+<article class="legal" id="communaute">
+  <a class="back" href="#accueil">← Retour au site</a>
+  <h1>Directives de participation</h1>
+  <p class="maj">Dernière mise à jour : 5 novembre 2026</p>
+  <p>Sakuri est un petit projet à échelle humaine. Si tu aides à le tester ou à le faire connaître, voici l'esprit attendu.</p>
+  <ul><li>Reste respectueux et bienveillant avec les autres.</li><li>Décris les problèmes avec précision : appareil, système, étapes pour les reproduire.</li><li>Ne partage pas de données personnelles, les tiennes comme celles des autres.</li><li>Ne diffuse pas de copies modifiées de Sakuri en les présentant comme officielles.</li></ul>
+</article>
+
+<article class="legal" id="marque">
+  <a class="back" href="#accueil">← Retour au site</a>
+  <h1>Marque et logo</h1>
+  <p class="maj">Dernière mise à jour : 5 novembre 2026</p>
+  <p>Le nom « Sakuri », le logo en fleur de cerisier et la mascotte appartiennent à l'auteur du projet.</p>
+  <h2>Ce que tu peux faire</h2>
+  <ul><li>Mentionner Sakuri et en parler librement.</li><li>Utiliser le logo pour renvoyer vers ce site, sans le modifier.</li></ul>
+  <h2>Ce qui n'est pas permis</h2>
+  <ul><li>Modifier le logo ou l'utiliser pour un autre produit.</li><li>Laisser entendre que tu fais partie du projet ou que tu es soutenu par lui.</li></ul>
+  <h2>Autres marques</h2>
+  <p>Firefox, Chrome, Chromium, Google, Android, Linux, Electron et Nobara sont des marques ou noms de leurs propriétaires respectifs. Sakuri n'est affilié à aucun d'entre eux et n'est ni approuvé ni parrainé par eux.</p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg>
+        <p style="font:700 20px var(--serif)">Sakuri Browser <span lang="ja" style="color:var(--sakura)">桜</span></p>
+        <p style="color:var(--muted);margin-top:6px;font-size:15px">Un navigateur au parfum de cerisier en fleurs.</p>
+      </div>
+      <div>
+        <h4>Le site</h4>
+        <ul>
+          <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+          <li><a href="#telechargements">Téléchargements</a></li>
+          <li><a href="#nouveautes">Nouveautés</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Informations légales</h4>
+        <ul>
+          <li><a href="#confidentialite">Déclaration de confidentialité</a></li>
+          <li><a href="#conditions">Conditions d'utilisation</a></li>
+          <li><a href="#cookies">Politique relative aux cookies</a></li>
+          <li><a href="#communaute">Directives de participation</a></li>
+          <li><a href="#marque">Marque et logo</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal-note">Fait avec Electron et Chromium sur Linux et Windows, et le WebView d’Android sur téléphone. Ces logiciels libres gardent leurs propres licences.</p>
+    <p class="legal-note">Sakuri est un projet personnel, sans lien avec Mozilla, Google ou toute autre entreprise. Les autres marques citées appartiennent à leurs propriétaires. © <span id="year"></span> Sakuri. Sans publicité, sans suivi.</p>
+  </div>
+</footer>
+
+<button id="top-btn" aria-label="Retour en haut de la page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<dialog id="lightbox" aria-label="Image agrandie"><div class="lb" id="lb"></div></dialog>
+
+<div id="secret" role="dialog" aria-modal="true" aria-labelledby="secret-t">
+  <div>
+    <p class="big" lang="ja">桜</p>
+    <h2 id="secret-t">Code Konami trouvé !</h2>
+    <p>Tu as trouvé le message secret de Sakuri. Les cerisiers fleurissent pour toi pendant quelques secondes. 🌸</p>
+    <button class="btn primary" id="secret-close" type="button">Merci !</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     CONFIGURATION : le seul endroit à modifier à chaque mise à jour
+     ════════════════════════════════════════════════════════════════ -->
+<script>
+const SITE = {
+  // Actualités par e-mail : crée un compte gratuit sur buttondown.com (https://buttondown.com), puis mets ici ton nom d'utilisateur
+  // Buttondown (celui de l'adresse buttondown.com/ton-nom). Tant que c'est vide, le champ reste une démonstration qui n'enregistre rien.
+  newsletter: { buttondown: '' },
+
+  // Android : remplace telechargements/Sakuri.apk par ton APK 1.1.0. Quand le site est en ligne (https), la taille et l'empreinte
+  // sont calculées toutes seules à partir du fichier. Hors ligne, remplis-les ici (sha256sum telechargements/Sakuri.apk).
+  android: { version: '1.1.0', date: '6 novembre 2026', taille: '128 Ko', fichier: 'telechargements/Sakuri.apk',
+             sha256: '368c92075b8407f619c581307dc6ad7b474358d02807af81564bfdd8b8c5e42a' },
+  // Windows : sakuri-windows.zip (le .exe portable zippé) dépasse les 100 Mo autorisés par fichier dans un dépôt GitHub,
+  // il est donc publié dans une Release GitHub et le bouton pointe vers son lien. Nouvelle version : nouvelle Release,
+  // puis mets à jour fichier, taille et sha256 (sha256sum sakuri-windows.zip) ici.
+  windows: { version: '1.0.0', date: '10 novembre 2026', taille: '105 Mo', fichier: 'https://github.com/RoxyFr/sakuri/releases/download/windows-1.0.0/sakuri-windows.zip', sha256: '4fa777a33acdd761bb375e8d32c590be21372e6b35f97da230c318cc3ed18d84' },
+  linux:   { version: '1.3.2', date: '10 novembre 2026', fichier: 'telechargements/sakuri-linux.zip', appimage: 'Sakuri-1.3.2.AppImage',
+             sha256: 'b3facc4a23d88bc52e393901177b848dadb6948e89241c2d226da7bfd63e47a3' },   // recalculer avec : sha256sum telechargements/sakuri-linux.zip
+
+  // Version la plus récente en premier.
+  nouveautes: [
+    { version: '1.0.0', plateforme: 'Windows', date: '10 novembre 2026',
+      nouveautes: ['Première version de Sakuri pour Windows : un seul fichier .exe, sans installation', 'Reprend les fonctions de la version Linux 1.3.2 : onglets épinglés, groupes et onglets fermés récemment, favoris et barre de favoris, historique, téléchargements, mode lecture, navigation privée, bloqueur de pubs, extensions, import depuis Firefox, mode clair ou sombre, français et anglais'],
+      ameliorations: ['Les boutons réduire, agrandir et fermer sont dessinés par Sakuri dans la rangée d’onglets', 'Données chiffrées avec le chiffrement de Windows', 'Identité Firefox pour Windows lors de la connexion à un compte Google'],
+      corrections: [] },
+    { version: '1.3.2', plateforme: 'Linux', date: '10 novembre 2026',
+      nouveautes: [],
+      ameliorations: ['Police Noto Sans JP embarquée dans l’application : le texte s’affiche de la même façon sur toutes les machines, avec ou sans cette police installée'],
+      corrections: [] },
+    { version: '1.3.1', plateforme: 'Linux', date: '9 novembre 2026',
+      nouveautes: ['Barre de favoris : une rangée sous la barre d’adresse avec tes favoris, à activer dans Paramètres → Apparence (ou Ctrl+Maj+B). Un clic ouvre le favori, un clic milieu ou Ctrl+clic l’ouvre dans un nouvel onglet ; ceux qui ne tiennent pas passent dans un bouton « » »'],
+      ameliorations: [],
+      corrections: [] },
+    { version: '1.3.0', plateforme: 'Linux', date: '9 novembre 2026',
+      nouveautes: ['Sakuri en anglais : l’interface (menus, pages, réglages, messages) existe en français et en anglais. Par défaut, elle suit la langue de ton système ; Paramètres → Apparence → Langue permet de la changer', 'Épingler un onglet (clic droit) : il se réduit à une icône, reste en tête et ne se ferme pas par accident', 'Onglets fermés récemment : le menu ⋮ liste les derniers onglets fermés pour les rouvrir en un clic', 'Glisser un onglet vers le bas ou hors de la barre l’ouvre dans une nouvelle fenêtre (la page est rechargée)', 'Ne pas me déranger : refuse automatiquement les demandes de notifications des sites, sans fenêtre de question'],
+      ameliorations: [],
+      corrections: [] },
+    { version: '1.2.1', plateforme: 'Linux', date: '8 novembre 2026',
+      nouveautes: ['Plusieurs fenêtres Sakuri en même temps : relancer Sakuri ouvre une nouvelle fenêtre indépendante, avec ses propres onglets, sans fermer les autres'],
+      ameliorations: [],
+      corrections: [] },
+    { version: '1.2.0', plateforme: 'Linux', date: '8 novembre 2026',
+      nouveautes: [],
+      ameliorations: ['Les données sont écrites sur le disque avant d’être validées, et un fichier illisible est mis de côté (.corrompu) au lieu d’être écrasé'],
+      corrections: ['Adresses : 256.1.1.1 n’est plus pris pour une adresse ; [::1]:8080 et les noms de domaine internationaux s’ouvrent au lieu de lancer une recherche', 'Téléchargements : un nom très long garde son extension, les faux noms trompeurs sont nettoyés, archive.tar.gz devient archive (1).tar.gz', 'Vidéo en plein écran : on en sort en changeant ou fermant l’onglet (la barre du haut restait cachée)', 'Mode lecture : « Rouvrir l’onglet fermé » et la mise en veille retrouvent l’article', 'Certaines connexions et paiements qui ouvrent une fenêtre vide fonctionnent', 'Groupes d’onglets : le double-clic pour renommer ne replie plus le groupe', 'Favoris et historique : suppression possible même avec une adresse très longue ; Échap annule le renommage d’un favori', 'Favori sans titre visible dans le menu ⋮ ; flèche ↑ des menus ; une seule demande d’autorisation caméra / position ; retrait d’extension plus prudent ; nom de l’AppImage correct dans Paramètres'] },
+    { version: '1.1.2', plateforme: 'Linux', date: '6 novembre 2026',
+      nouveautes: [],
+      ameliorations: ['Connexion à un compte Google : Sakuri se présente comme Firefox sur les pages de connexion de Google, avec un réglage (Paramètres → Confidentialité) pour l’étendre à tous les sites Google ou le désactiver'],
+      corrections: [] },
+    { version: '1.1.0', plateforme: 'Android', date: '6 novembre 2026',
+      nouveautes: ['Onglets privés : rien dans l’historique, pas de cache', 'Bloqueur de pubs et de traqueurs, avec le renfort pour les pubs vidéo de YouTube', 'Mode lecture pour lire un article sans distraction', 'Groupes d’onglets colorés', 'Mode clair, sombre ou automatique dans Paramètres → Apparence', 'Un secret caché sur l’accueil'],
+      ameliorations: ['Interface en violet nuit dans un onglet privé', 'Réglage pour activer ou couper le bloqueur de pubs, avec le nombre d’éléments bloqués'],
+      corrections: [] },
+    { version: '1.1.1', plateforme: 'Linux', date: '6 novembre 2026',
+      nouveautes: [],
+      ameliorations: ['Pubs YouTube : le bloqueur retire les annonces des réponses de YouTube et avance celles qui passent encore', 'Détection de bloqueur de YouTube désamorcée'],
+      corrections: [] },
+    { version: '1.1.0', plateforme: 'Linux', date: '6 novembre 2026',
+      nouveautes: ['Mode clair, sombre ou automatique dans Paramètres → Apparence', 'Nouveau secret caché avec le Code Konami : un mini-jeu à découvrir'],
+      ameliorations: ['Les boutons de fenêtre et les menus suivent le mode sombre'],
+      corrections: ['Les données chiffrées ne sont plus jamais écrasées si le trousseau ne répond pas au lancement', 'Deux téléchargements du même nom en même temps n’écrasent plus le même fichier'] },
+    { version: '1.0.0', plateforme: 'Android', date: '5 novembre 2026',
+      nouveautes: ['Première version pour téléphone', 'Onglets, favoris, historique et téléchargements', 'Recherche dans la page et suggestions dans la barre d’adresse', 'Thème Hanami en quatre couleurs, avec mode sombre automatique'],
+      ameliorations: ['Choix du moteur de recherche', 'Plein écran pour les vidéos'],
+      corrections: [] },
+    { version: '1.0.0', plateforme: 'Linux', date: '4 novembre 2026',
+      nouveautes: ['Import des favoris et de l’historique depuis Firefox', 'Chiffrement des données avec le trousseau du système', 'Menus aux couleurs de Sakuri', 'Message de mise à jour au lancement', 'Boutons de fenêtre intégrés à la barre d’onglets'],
+      ameliorations: ['Détection des profils Firefox installés en Flatpak ou Snap', 'Instructions de mise à jour dans Paramètres → À propos'],
+      corrections: ['Page d’accueil personnalisée enregistrée correctement dans les paramètres'] },
+    { version: '1.7', plateforme: 'Site', date: '10 novembre 2026',
+      nouveautes: ['Section Windows dans les téléchargements : étapes d’installation, avertissement SmartScreen, configuration requise et désinstallation', 'Filtre Windows dans le journal des versions, et plateforme Windows sur les cartes de fonctionnalités'],
+      ameliorations: ['Le bouton Windows affiche « Fichier bientôt disponible » tant que le fichier n’est pas en ligne', 'Le secret « Windows arrive bientôt » du pied de page est retiré : la version existe', 'FAQ : une question sur la version Windows et une sur l’avertissement de Windows'],
+      corrections: [] },
+    { version: '1.6', plateforme: 'Site', date: '9 novembre 2026',
+      nouveautes: ['Nouvelle capture de la barre de favoris dans la galerie', 'Nouvelles captures d’écran de Sakuri 1.3.0 dans la galerie (onglets épinglés, interface en anglais, « Ne pas me déranger »), et les anciennes captures mises à jour'],
+      ameliorations: ['Mise à jour de la FAQ : Sakuri sur Linux existe maintenant en anglais'],
+      corrections: [] },
+    { version: '1.5', plateforme: 'Site', date: '8 novembre 2026',
+      nouveautes: ['Version anglaise du site : la langue est choisie automatiquement d’après celle de ton navigateur (français, sinon anglais)', 'Boutons FR / EN dans l’en-tête pour changer de langue à la main si la détection se trompe (ou ajoute ?lang=fr ou ?lang=en à l’adresse)'],
+      ameliorations: [],
+      corrections: [] },
+    { version: '1.4', plateforme: 'Site', date: '8 novembre 2026',
+      nouveautes: [],
+      ameliorations: ['En-tête plus compact sur téléphone : le menu défile sur une seule ligne au lieu d’occuper trois lignes', 'Le journal des versions du site ne garde que les vraies modifications du site (les versions de Sakuri ont leurs propres onglets Linux et Android)'],
+      corrections: ['Le bouton « retour en haut » est remonté pour ne plus se superposer au badge Netlify, sur ordinateur et sur téléphone', 'Les commandes du guide de compilation passent à la ligne sur téléphone au lieu de se glisser sous le bouton « Copier »', 'La touche Échap ferme maintenant les petites fenêtres secrètes'] },
+    { version: '1.3', plateforme: 'Site', date: '6 novembre 2026',
+      nouveautes: ['Nouvelles captures dans la galerie (onglet privé, mode lecture, paramètres)'],
+      ameliorations: ['Taille et empreinte SHA-256 des téléchargements calculées automatiquement à partir du vrai fichier quand le site est en ligne', 'Pages légales et liste des fonctionnalités mises à jour'],
+      corrections: [] },
+    { version: '1.2', plateforme: 'Site', date: '6 novembre 2026',
+      nouveautes: ['Empreintes SHA-256 des téléchargements, avec bouton « Copier » et explication pour les vérifier', 'Configuration requise pour Android et Linux', 'Guide pour désinstaller Sakuri et supprimer ses données', 'FAQ : pourquoi il n’y a pas de version Windows, vérifier un fichier, désinstaller, signaler un bug'],
+      ameliorations: ['Lien « Aller au contenu » pour naviguer au clavier', 'Mise en page propre à l’impression', 'Aperçu du lien lors d’un partage (titre et description)', 'Mention des logiciels utilisés (Electron, Chromium) dans le pied de page'],
+      corrections: ['Message de secours avec liens de téléchargement quand JavaScript est désactivé (la page restait vide)'] },
+    { version: '1.1', plateforme: 'Site', date: '6 novembre 2026',
+      nouveautes: ['Vraies captures de l’interface (Linux 1.1.1 et Android 1.0.0) dans l’en-tête, la section Android et la galerie', 'Journal des versions avec trois filtres : Linux, Android et Site', 'Bouton pour passer du mode clair au mode sombre'],
+      ameliorations: ['Versions, dates et tailles de fichiers mises à jour', 'Galerie avec agrandissement des images'],
+      corrections: [] },
+    { version: '1.0', plateforme: 'Site', date: '5 novembre 2026',
+      nouveautes: ['Première version du site : présentation, téléchargements, guide de compilation Linux, FAQ', 'Pages légales : confidentialité, conditions d’utilisation, cookies, directives de participation, marque et logo', 'Inscription aux actus (démonstration, rien n’est enregistré)'],
+      ameliorations: [],
+      corrections: [] }
+  ],
+
+  // Points forts de l'accueil
+  points: [
+    { t: 'Doux à regarder', d: 'Rose pastel, pétales et cerisiers : un thème Hanami en quatre couleurs, avec un mode sombre pour la nuit.', i: 'flower' },
+    { t: 'Protégé', d: 'Bloqueur de pubs intégré, mode privé séparé, et données chiffrées avec le trousseau de ta session sur Linux ou le chiffrement de Windows.', i: 'shield' },
+    { t: 'À ta façon', d: 'Groupes d’onglets colorés, mode lecture, import depuis Firefox, extensions : Sakuri s’adapte à toi.', i: 'tabs' }
+  ],
+
+  // src : chemin de la capture, dans le dossier images/. Mets null pour afficher une image de remplacement.
+  // Les captures actuelles sont des rendus de l'interface réelle ; remplace-les par tes propres captures quand tu veux.
+  galerie: [
+    { titre: 'Page d’accueil', plateforme: 'Linux',   src: 'images/linux-accueil.webp', portrait: false },
+    { titre: 'Onglets et groupes', plateforme: 'Linux',  src: 'images/linux-onglets.webp', portrait: false },
+    { titre: 'Mode lecture',       plateforme: 'Linux',  src: 'images/linux-lecture.webp', portrait: false },
+    { titre: 'Barre de favoris',   plateforme: 'Linux',  src: 'images/linux-barre-favoris.webp', portrait: false },
+    { titre: 'Onglets épinglés',   plateforme: 'Linux',  src: 'images/linux-epingles.webp', portrait: false },
+    { titre: 'Interface en anglais', plateforme: 'Linux', src: 'images/linux-anglais.webp', portrait: false },
+    { titre: 'Ne pas me déranger', plateforme: 'Linux',  src: 'images/linux-ne-pas-deranger.webp', portrait: false },
+    { titre: 'Paramètres',         plateforme: 'Linux',  src: 'images/linux-parametres.webp', portrait: false },
+    { titre: 'Navigation privée',  plateforme: 'Linux',  src: 'images/linux-prive.webp', portrait: false },
+    { titre: 'Accueil',            plateforme: 'Android', src: 'images/android-accueil.webp', portrait: true },
+    { titre: 'Onglets',            plateforme: 'Android', src: 'images/android-onglets.webp', portrait: true },
+    { titre: 'Menu',               plateforme: 'Android', src: 'images/android-menu.webp', portrait: true },
+    { titre: 'Favoris',            plateforme: 'Android', src: 'images/android-favoris.webp', portrait: true },
+    { titre: 'Paramètres',         plateforme: 'Android', src: 'images/android-parametres.webp', portrait: true },
+    { titre: 'Onglet privé',       plateforme: 'Android', src: 'images/android-prive.webp', portrait: true },
+    { titre: 'Mode lecture',       plateforme: 'Android', src: 'images/android-lecture.webp', portrait: true },
+    { titre: 'Sakura (rose)',      plateforme: 'Thèmes', src: 'images/linux-accueil.webp', portrait: false },
+    { titre: 'Nuit',               plateforme: 'Thèmes', src: 'images/linux-nuit.webp', portrait: false },
+    { titre: 'Fuji (glycine)',     plateforme: 'Thèmes', src: 'images/linux-fuji.webp', portrait: false },
+    { titre: 'Matcha (thé vert)',  plateforme: 'Thèmes', src: 'images/linux-matcha.webp', portrait: false },
+    { titre: 'Nuit sur Android',   plateforme: 'Thèmes', src: 'images/android-nuit.webp', portrait: true }
+  ],
+
+  // plateformes : 'Linux', 'Windows', 'Android'. Windows reprend toutes les fonctions de Linux. Ne coche Android que si la fonction existe vraiment sur le téléphone.
+  fonctions: [
+    { t: 'Navigation web',            d: 'Barre d’adresse et de recherche, précédent, suivant, actualiser et accueil.', p: ['Linux', 'Windows', 'Android'], i: 'globe' },
+    { t: 'Gestion des onglets',       d: 'Ouvre, ferme, duplique et réorganise tes onglets, et regroupe-les par couleur.', p: ['Linux', 'Windows', 'Android'], i: 'tabs' },
+    { t: 'Navigation privée',         d: 'Sur Linux et Windows, une fenêtre à part sans historique ni cookies conservés. Sur Android, des onglets privés sans historique ni cache. Elle ne rend pas anonyme.', p: ['Linux', 'Windows', 'Android'], i: 'mask' },
+    { t: 'Favoris et historique',     d: 'Retrouve tes pages, cherche dans ton historique, efface-le quand tu veux.', p: ['Linux', 'Windows', 'Android'], i: 'star' },
+    { t: 'Téléchargements',           d: 'Une liste de tes fichiers téléchargés, avec leur progression.', p: ['Linux', 'Windows', 'Android'], i: 'down' },
+    { t: 'Bloqueur de publicités',    d: 'Un bloqueur intégré, sans extension à installer, avec un renfort pour les pubs vidéo de YouTube. Sur Android, la liste intégrée est plus légère.', p: ['Linux', 'Windows', 'Android'], i: 'shield' },
+    { t: 'Extensions',                d: 'Charge des extensions pour ajouter des fonctions.', p: ['Linux', 'Windows'], i: 'puzzle' },
+    { t: 'Onglets épinglés',          d: 'Épingle un onglet : il devient une icône en tête de la barre et ne se ferme pas par accident. Tu peux aussi glisser un onglet hors de la barre pour l’ouvrir dans une nouvelle fenêtre.', p: ['Linux', 'Windows'], i: 'tabs' },
+    { t: 'Ne pas me déranger',        d: 'Refuse automatiquement les demandes de notifications des sites, sans fenêtre de question.', p: ['Linux', 'Windows'], i: 'shield' },
+    { t: 'Français et anglais',       d: 'L’interface suit la langue de ton système et peut être changée dans les Paramètres.', p: ['Linux', 'Windows'], i: 'globe' },
+    { t: 'Barre de favoris',          d: 'Une rangée sous la barre d’adresse avec tes favoris, à activer dans les Paramètres ou avec Ctrl + Maj + B.', p: ['Linux', 'Windows'], i: 'star' },
+    { t: 'Mise en veille des onglets',d: 'Les onglets inactifs s’endorment pour libérer de la mémoire.', p: ['Linux', 'Windows'], i: 'moon' },
+    { t: 'Recherche dans la page',    d: 'Ctrl + F sur Linux et Windows, ou le menu sur Android, pour trouver un mot dans la page.', p: ['Linux', 'Windows', 'Android'], i: 'find' },
+    { t: 'Suggestions d’adresse',d: 'Tes favoris et ton historique te sont proposés pendant la saisie.', p: ['Linux', 'Windows', 'Android'], i: 'list' },
+    { t: 'Mode lecture',              d: 'Une page épurée pour lire un article sans distraction. Sur Android, sans les images.', p: ['Linux', 'Windows', 'Android'], i: 'book' },
+    { t: 'Code Konami',               d: 'Un mini-jeu secret à découvrir. Sur Linux : ↑ ↑ ↓ ↓ ← → ← → B A. Sur Android, cherche du côté du logo de l’accueil.', p: ['Linux', 'Windows', 'Android'], i: 'game' },
+    { t: 'Thème Sakura Hanami',       d: 'Rose, blanc et pétales. Quatre couleurs d’accent et un mode sombre.', p: ['Linux', 'Windows', 'Android'], i: 'flower' },
+    { t: 'Mode clair et sombre',      d: 'Choisis Clair, Sombre ou Automatique, sur Linux comme sur Android.', p: ['Linux', 'Windows', 'Android'], i: 'moon' },
+    { t: 'Import depuis Firefox',     d: 'Reprends tes favoris et ton historique Firefox en quelques clics.', p: ['Linux', 'Windows'], i: 'down' },
+    { t: 'Données chiffrées',         d: 'Favoris, historique et réglages sont chiffrés avec le trousseau de ta session.', p: ['Linux', 'Windows'], i: 'shield' }
+  ],
+
+  faq: [
+    ['Sakuri est-il disponible sur le Play Store ou un site officiel ?', 'Non. C’est un projet personnel : le fichier Android se télécharge ici, et la version Linux se construit sur ton ordinateur.'],
+    ['Puis-je me connecter à mes comptes (Gmail, YouTube, Discord…) ?', 'Oui, comme dans n’importe quel navigateur. Sur Linux, tes données sont chiffrées avec le trousseau de ta session, ce qui protège un disque ou une sauvegarde copiés, pas une session déjà ouverte. Sur Android, la connexion à Google peut être refusée par le moteur du téléphone.'],
+    ['La navigation privée me rend-elle anonyme ?', 'Non. Elle ne garde ni historique ni cookies après la fermeture, mais les sites et ton fournisseur d’accès peuvent toujours voir ton activité. Sur Linux, elle utilise une fenêtre à part, avec des cookies isolés. Sur Android, un onglet privé ne garde rien dans l’historique ni dans le cache, mais ses cookies sont partagés avec les autres onglets.'],
+    ['Pourquoi mon téléphone affiche-t-il un avertissement à l’installation ?', 'Parce que l’application ne vient pas du Play Store. Autorise l’installation depuis l’application que tu utilises, puis choisis « Installer quand même ».'],
+    ['Comment changer de mode clair ou sombre ?', 'Sur Linux comme sur Android, ouvre Paramètres → Apparence et choisis Clair, Sombre ou Automatique. Cela change l’interface de Sakuri, pas les sites que tu visites.'],
+    ['Comment mettre Sakuri à jour ?', 'Sur Android, installe le nouvel APK par-dessus l’ancien. Sur Linux, télécharge le nouveau projet, relance la compilation et remplace l’ancien AppImage : tes favoris et ton historique sont conservés.'],
+    ['Pourquoi la version Android a-t-elle moins de fonctions ?', 'Elle est plus récente et reprend les fonctions de la version Linux au fil des mises à jour. Certaines, comme les extensions, dépendent de ce que le moteur du téléphone permet.'],
+    ['Y a-t-il une version Windows ?', 'Oui, depuis le 10 novembre 2026 : Sakuri pour Windows 1.0.0, un seul fichier .exe sans installation, qui reprend les fonctions de la version Linux. Sakuri est d’abord un projet personnel fait pour mon ordinateur sous Linux : la version Windows est donc une première version, moins testée. Elle a sa propre numérotation.'],
+    ['Pourquoi Windows affiche-t-il un avertissement quand je lance Sakuri ?', 'Parce que le fichier n’est pas signé numériquement (une signature coûte cher et Sakuri est un projet personnel), et que Windows se méfie des programmes peu connus. Clique sur « Informations complémentaires », puis sur « Exécuter quand même ». Tu peux d’abord comparer l’empreinte SHA-256 du fichier avec celle affichée sur cette page, quand elle y figure.'],
+    ['Sakuri est-il disponible en anglais ?', 'Sur Linux, oui depuis la version 1.3.0 : les menus, les pages et les réglages existent en français et en anglais, selon la langue de ton système (Paramètres → Apparence → Langue pour la changer). Sur Android, l’application est encore uniquement en français. Ce site existe aussi en français et en anglais : le bouton FR / EN en haut de la page permet de changer de langue.'],
+    ['Comment savoir que le fichier n’a pas été modifié ?', 'Chaque téléchargement a une empreinte SHA-256 affichée dans la section Téléchargements. Compare-la avec celle de ton fichier : si elle est différente, ne l’installe pas.'],
+    ['Comment désinstaller Sakuri et supprimer mes données ?', 'Sur Android, désinstalle l’application : ses données partent avec. Sur Linux, supprime l’AppImage et le dossier ~/.config/Sakuri. Les étapes sont dans la section Téléchargements.'],
+    ['J’ai trouvé un bug, que faire ?', 'Dis-le à l’auteur du projet en précisant ton appareil, ton système, la version de Sakuri et les étapes pour reproduire le problème. Cela aide beaucoup à le corriger.'],
+    ['Le site collecte-t-il des données ?', 'Non : aucun cookie, aucun suivi, aucune publicité. Le détail est dans la déclaration de confidentialité en bas de page.']
+  ]
+};
+</script>
+
+<!-- ════════════════════════════════════════════════════════════════
+     ENGLISH : le français est la langue d'origine du site. Ce dictionnaire donne la version anglaise de chaque texte
+     (clé = texte français exact, valeur = texte anglais). Un texte absent d'ici reste en français en mode anglais.
+     Pour les trouver : ouvre le site avec ?lang=en&untranslated et regarde la console du navigateur (F12).
+     ════════════════════════════════════════════════════════════════ -->
+<script>
+const EN_DICT = {
+  "Barre de favoris : une rangée sous la barre d’adresse avec tes favoris, à activer dans Paramètres → Apparence (ou Ctrl+Maj+B). Un clic ouvre le favori, un clic milieu ou Ctrl+clic l’ouvre dans un nouvel onglet ; ceux qui ne tiennent pas passent dans un bouton « » »": "Bookmarks bar: a row under the address bar with your bookmarks, to turn on in Settings → Appearance (or Ctrl+Shift+B). A click opens the bookmark; a middle-click or Ctrl+click opens it in a new tab; those that don’t fit go into a “»” button",
+  "Nouvelle capture de la barre de favoris dans la galerie": "New screenshot of the bookmarks bar in the gallery",
+  "Barre de favoris": "Bookmarks bar",
+  "Une rangée sous la barre d’adresse avec tes favoris, à activer dans les Paramètres ou avec Ctrl + Maj + B.": "A row under the address bar with your bookmarks, to turn on in Settings or with Ctrl + Shift + B.",
+  "Sur Linux, oui depuis la version 1.3.0 : les menus, les pages et les réglages existent en français et en anglais, selon la langue de ton système (Paramètres → Apparence → Langue pour la changer). Sur Android, l’application est encore uniquement en français. Ce site existe aussi en français et en anglais : le bouton FR / EN en haut de la page permet de changer de langue.": "On Linux, yes since version 1.3.0: the menus, pages and settings exist in French and English, depending on your system language (Settings → Appearance → Language to change it). On Android, the app is still French only. This site also exists in French and English: the FR / EN button at the top of the page lets you switch language.",
+  "Sakuri en anglais : l’interface (menus, pages, réglages, messages) existe en français et en anglais. Par défaut, elle suit la langue de ton système ; Paramètres → Apparence → Langue permet de la changer": "Sakuri in English: the interface (menus, pages, settings, messages) exists in French and English. By default it follows your system language; Settings → Appearance → Language lets you change it",
+  "Épingler un onglet (clic droit) : il se réduit à une icône, reste en tête et ne se ferme pas par accident": "Pin a tab (right-click): it shrinks to an icon, stays at the front and can’t be closed by accident",
+  "Onglets fermés récemment : le menu ⋮ liste les derniers onglets fermés pour les rouvrir en un clic": "Recently closed tabs: the ⋮ menu lists the latest closed tabs so you can reopen them in one click",
+  "Glisser un onglet vers le bas ou hors de la barre l’ouvre dans une nouvelle fenêtre (la page est rechargée)": "Dragging a tab down or out of the bar opens it in a new window (the page is reloaded)",
+  "Ne pas me déranger : refuse automatiquement les demandes de notifications des sites, sans fenêtre de question": "Do not disturb: automatically refuses sites’ notification requests, without a prompt",
+  "Nouvelles captures d’écran de Sakuri 1.3.0 dans la galerie (onglets épinglés, interface en anglais, « Ne pas me déranger »), et les anciennes captures mises à jour": "New screenshots of Sakuri 1.3.0 in the gallery (pinned tabs, English interface, “Do not disturb”), and the older screenshots updated",
+  "Mise à jour de la FAQ : Sakuri sur Linux existe maintenant en anglais": "FAQ updated: Sakuri on Linux is now available in English",
+  "Onglets épinglés": "Pinned tabs",
+  "Interface en anglais": "English interface",
+  "Ne pas me déranger": "Do not disturb",
+  "Français et anglais": "French and English",
+  "Épingle un onglet : il devient une icône en tête de la barre et ne se ferme pas par accident. Tu peux aussi glisser un onglet hors de la barre pour l’ouvrir dans une nouvelle fenêtre.": "Pin a tab: it becomes an icon at the start of the bar and can’t be closed by accident. You can also drag a tab out of the bar to open it in a new window.",
+  "Refuse automatiquement les demandes de notifications des sites, sans fenêtre de question.": "Automatically refuses sites’ notification requests, without a prompt.",
+  "L’interface suit la langue de ton système et peut être changée dans les Paramètres.": "The interface follows your system language and can be changed in Settings.",
+  "Copié !": "Copied!",
+  "Copié": "Copied",
+  "Fermer": "Close",
+  "Version anglaise du site : la langue est choisie automatiquement d’après celle de ton navigateur (français, sinon anglais)": "English version of the site: the language is picked automatically from your browser’s language (French, otherwise English)",
+  "Boutons FR / EN dans l’en-tête pour changer de langue à la main si la détection se trompe (ou ajoute ?lang=fr ou ?lang=en à l’adresse)": "FR / EN buttons in the header to switch language by hand if the detection gets it wrong (or add ?lang=fr or ?lang=en to the address)",
+  "Saisis une adresse e-mail valide, par exemple ton@adresse.fr.": "Enter a valid email address, for example you@example.com.",
+  "Merci ! Cette inscription est une démonstration : aucune adresse n’est enregistrée et aucun e-mail n’est envoyé.": "Thanks! This sign-up is a demo: no address is stored and no email is sent.",
+  "Merci ! Un e-mail de confirmation vient de t’être envoyé : clique sur le lien dedans pour valider ton inscription (regarde aussi les courriers indésirables).": "Thanks! A confirmation email has just been sent: click the link inside to confirm your sign-up (check your spam folder too).",
+  "L’inscription n’a pas pu partir (es-tu connecté à Internet ?). Réessaie dans un instant.": "The sign-up could not be sent (are you connected to the Internet?). Please try again in a moment.",
+  "Page d’accueil": "Home page",
+  "Onglets et groupes": "Tabs and groups",
+  "Mode lecture": "Reader mode",
+  "Paramètres": "Settings",
+  "Navigation privée": "Private browsing",
+  "Accueil": "Home",
+  "Onglets": "Tabs",
+  "Favoris": "Bookmarks",
+  "Onglet privé": "Private tab",
+  "Sakura (rose)": "Sakura (pink)",
+  "Thèmes": "Themes",
+  "Nuit": "Night",
+  "Fuji (glycine)": "Fuji (wisteria)",
+  "Matcha (thé vert)": "Matcha (green tea)",
+  "Nuit sur Android": "Night on Android",
+  "Sakuri, un navigateur web au parfum de cerisier en fleurs. Téléchargement Android et Windows, et guide de compilation Linux.": "Sakuri, a web browser with the scent of cherry blossoms. Android and Windows downloads, and Linux build guide.",
+  "Un navigateur au parfum de cerisier en fleurs. Téléchargement Android et Windows, et guide de compilation Linux.": "A browser with the scent of cherry blossoms. Android and Windows downloads, and Linux build guide.",
+  "Aller au contenu": "Skip to content",
+  "Navigation principale": "Main navigation",
+  "Fonctionnalités": "Features",
+  "Galerie": "Gallery",
+  "Nouveautés": "What’s new",
+  "Télécharger": "Download",
+  "Langue": "Language",
+  "Changer de thème : clair ou sombre": "Switch theme: light or dark",
+  "Clair / sombre": "Light / dark",
+  "Navigateur web · Linux, Windows &amp; Android": "Web browser · Linux, Windows &amp; Android",
+  "Un navigateur au parfum de cerisier en fleurs. Doux à regarder, rapide à utiliser, avec ses propres protections intégrées.": "A browser with the scent of cherry blossoms. Gentle to look at, quick to use, with its own built-in protections.",
+  "Découvrir Sakuri": "Discover Sakuri",
+  "Accès aux téléchargements": "Go to the downloads",
+  "Agrandir la capture d'écran": "Enlarge the screenshot",
+  "Sakuri sur Linux : page d'accueil rose avec une branche de cerisier, onglets en haut et accès rapides": "Sakuri on Linux: pink home page with a cherry branch, tabs at the top and quick links",
+  "Points forts": "Highlights",
+  "Doux à regarder": "Gentle on the eyes",
+  "Rose pastel, pétales et cerisiers : un thème Hanami en quatre couleurs, avec un mode sombre pour la nuit.": "Pastel pink, petals and cherry trees: a Hanami theme in four colors, with a dark mode for the night.",
+  "Protégé": "Protected",
+  "Bloqueur de pubs intégré, mode privé séparé, et données chiffrées avec le trousseau de ta session sur Linux ou le chiffrement de Windows.": "Built-in ad blocker, separate private mode, and data encrypted with your session keyring on Linux or Windows encryption.",
+  "À ta façon": "Your way",
+  "Groupes d’onglets colorés, mode lecture, import depuis Firefox, extensions : Sakuri s’adapte à toi.": "Colored tab groups, reader mode, Firefox import, extensions: Sakuri adapts to you.",
+  "Ce que Sakuri sait faire": "What Sakuri can do",
+  "Uniquement ce qui fonctionne aujourd'hui. Chaque carte indique sur quelle version la fonction est disponible.": "Only what works today. Each card shows which version the feature is available on.",
+  "Navigation web": "Web browsing",
+  "Barre d’adresse et de recherche, précédent, suivant, actualiser et accueil.": "Address and search bar, back, forward, reload and home.",
+  "Gestion des onglets": "Tab management",
+  "Ouvre, ferme, duplique et réorganise tes onglets, et regroupe-les par couleur.": "Open, close, duplicate and rearrange your tabs, and group them by color.",
+  "Sur Linux et Windows, une fenêtre à part sans historique ni cookies conservés. Sur Android, des onglets privés sans historique ni cache. Elle ne rend pas anonyme.": "On Linux and Windows, a separate window that keeps no history or cookies. On Android, private tabs without history or cache. It does not make you anonymous.",
+  "Favoris et historique": "Bookmarks and history",
+  "Retrouve tes pages, cherche dans ton historique, efface-le quand tu veux.": "Find your pages again, search your history, clear it whenever you like.",
+  "Téléchargements": "Downloads",
+  "Une liste de tes fichiers téléchargés, avec leur progression.": "A list of your downloaded files, with their progress.",
+  "Bloqueur de publicités": "Ad blocker",
+  "Un bloqueur intégré, sans extension à installer, avec un renfort pour les pubs vidéo de YouTube. Sur Android, la liste intégrée est plus légère.": "A built-in blocker, no extension to install, with extra help for YouTube video ads. On Android, the built-in list is lighter.",
+  "Charge des extensions pour ajouter des fonctions.": "Load extensions to add features.",
+  "Mise en veille des onglets": "Tab sleeping",
+  "Les onglets inactifs s’endorment pour libérer de la mémoire.": "Inactive tabs go to sleep to free up memory.",
+  "Recherche dans la page": "Find in page",
+  "Ctrl + F sur Linux et Windows, ou le menu sur Android, pour trouver un mot dans la page.": "Ctrl + F on Linux and Windows, or the menu on Android, to find a word in the page.",
+  "Suggestions d’adresse": "Address suggestions",
+  "Tes favoris et ton historique te sont proposés pendant la saisie.": "Your bookmarks and history are suggested as you type.",
+  "Une page épurée pour lire un article sans distraction. Sur Android, sans les images.": "A clean page to read an article without distraction. On Android, without the images.",
+  "Code Konami": "Konami code",
+  "Un mini-jeu secret à découvrir. Sur Linux : ↑ ↑ ↓ ↓ ← → ← → B A. Sur Android, cherche du côté du logo de l’accueil.": "A secret mini-game to discover. On Linux: ↑ ↑ ↓ ↓ ← → ← → B A. On Android, look around the logo on the home page.",
+  "Thème Sakura Hanami": "Sakura Hanami theme",
+  "Rose, blanc et pétales. Quatre couleurs d’accent et un mode sombre.": "Pink, white and petals. Four accent colors and a dark mode.",
+  "Mode clair et sombre": "Light and dark mode",
+  "Choisis Clair, Sombre ou Automatique, sur Linux comme sur Android.": "Choose Light, Dark or Automatic, on Linux as well as on Android.",
+  "Import depuis Firefox": "Import from Firefox",
+  "Reprends tes favoris et ton historique Firefox en quelques clics.": "Bring over your Firefox bookmarks and history in a few clicks.",
+  "Données chiffrées": "Encrypted data",
+  "Favoris, historique et réglages sont chiffrés avec le trousseau de ta session.": "Bookmarks, history and settings are encrypted with your session’s keyring.",
+  "La version Android est plus légère : elle reprend les fonctions de la version Linux au fil des mises à jour. Les extensions, l’import Firefox et le chiffrement des données ne sont pas encore dessus.": "The Android version is lighter: it picks up the features of the Linux version over time. Extensions, Firefox import and data encryption are not on it yet.",
+  "Sur ton téléphone": "On your phone",
+  "Sakuri aussi sur Android": "Sakuri on Android too",
+  "La même douceur rose, pensée pour le pouce : onglets en cartes, menu en bas, favoris, historique et téléchargements. Onglets privés, bloqueur de pubs, mode lecture et mode sombre.": "The same pink softness, designed for your thumb: tabs as cards, a menu at the bottom, bookmarks, history and downloads. Private tabs, ad blocker, reader mode and dark mode.",
+  "Télécharger l'APK": "Download the APK",
+  "Un aperçu de l'interface": "A look at the interface",
+  "Clique sur une image pour l'agrandir. Ces images sont des rendus de l'interface réelle de Sakuri, avec des données d'exemple.": "Click an image to enlarge it. These images are renders of Sakuri’s real interface, with sample data.",
+  "Filtrer la galerie": "Filter the gallery",
+  "Tout": "All",
+  "Prends Sakuri avec toi": "Take Sakuri with you",
+  "Sakuri est un projet personnel : les fichiers Android et Windows se téléchargent directement ici, et la version Linux se construit en quelques minutes.": "Sakuri is a personal project: the Android and Windows files can be downloaded right here, and the Linux version is built in a few minutes.",
+  "Mise à jour": "Updated",
+  "Taille": "Size",
+  "Empreinte SHA-256 du fichier": "SHA-256 fingerprint of the file",
+  "Copier": "Copy",
+  "Installer sur le téléphone": "Install on your phone",
+  "Télécharge le fichier <code class=\"i\">Sakuri.apk</code> depuis le téléphone, ou envoie-le dessus.": "Download the <code class=\"i\">Sakuri.apk</code> file from your phone, or send it to it.",
+  "Ouvre-le. Si Android le demande, <b>autorise l'installation</b> depuis l'application utilisée (Chrome, Fichiers…).": "Open it. If Android asks, <b>allow the installation</b> from the app you are using (Chrome, Files…).",
+  "Si Play Protect affiche un avertissement, choisis <b>Installer quand même</b> : l'application n'est pas publiée sur le Play Store.": "If Play Protect shows a warning, choose <b>Install anyway</b>: the app is not published on the Play Store.",
+  "Pour mettre à jour, installe le nouvel APK par-dessus : favoris et historique restent.": "To update, install the new APK over the old one: bookmarks and history stay.",
+  "Android 10 ou plus récent requis. Cette version n'a pas encore d'extensions ni d'import depuis Firefox.": "Android 10 or newer required. This version does not have extensions or Firefox import yet.",
+  "Sakuri se construit soi-même sur ton PC : tu télécharges le projet, une commande crée l'AppImage. Le guide complet est juste en dessous.": "Sakuri builds itself on your PC: you download the project, and one command creates the AppImage. The full guide is right below.",
+  "Guide Linux": "Linux guide",
+  "Compiler Sakuri sur Nobara (KDE Plasma)": "Build Sakuri on Nobara (KDE Plasma)",
+  "Six étapes, avec le terminal Konsole et le gestionnaire de fichiers Dolphin. Compte une dizaine de minutes la première fois.": "Six steps, with the Konsole terminal and the Dolphin file manager. Allow about ten minutes the first time.",
+  "Télécharge le projet": "Download the project",
+  "Clique sur « Télécharger les fichiers du projet » plus haut. Tu obtiens une archive <code class=\"i\">sakuri-linux.zip</code> dans ton dossier Téléchargements.": "Click “Download the project files” above. You get an archive <code class=\"i\">sakuri-linux.zip</code> in your Downloads folder.",
+  "Installe Node.js (une seule fois)": "Install Node.js (just once)",
+  "Sakuri se construit avec Node.js. Ouvre Konsole, colle la commande, puis valide avec ton mot de passe.": "Sakuri is built with Node.js. Open Konsole, paste the command, then confirm with your password.",
+  "Copier la commande": "Copy the command",
+  "Décompresse l’archive": "Extract the archive",
+  "Ouvre Dolphin, va dans Téléchargements, fais un clic droit sur l’archive, puis <code class=\"i\">Extraire → Extraire l’archive ici</code>. Un dossier <code class=\"i\">sakuri</code> apparaît.": "Open Dolphin, go to Downloads, right-click the archive, then <code class=\"i\">Extract → Extract archive here</code>. A <code class=\"i\">sakuri</code> folder appears.",
+  "Ouvre un terminal dans le dossier": "Open a terminal in the folder",
+  "Dans Dolphin, ouvre le dossier <code class=\"i\">sakuri</code> puis appuie sur <code class=\"i\">F4</code> : un terminal intégré s’ouvre au bon endroit. Sinon, clic droit dans le dossier → « Ouvrir un terminal ici ».": "In Dolphin, open the <code class=\"i\">sakuri</code> folder then press <code class=\"i\">F4</code>: a built-in terminal opens in the right place. Otherwise, right-click in the folder → “Open terminal here”.",
+  "Lance la compilation": "Start the build",
+  "Colle cette commande. Elle installe ce qu’il faut puis construit l’AppImage : compte quelques minutes et une connexion internet.": "Paste this command. It installs what is needed then builds the AppImage: allow a few minutes and an internet connection.",
+  "À la fin, le terminal affiche « Terminé » avec le chemin du fichier.": "At the end, the terminal prints “Terminé” (Done) with the path of the file.",
+  "Retrouve l’AppImage et lance Sakuri": "Find the AppImage and launch Sakuri",
+  "Le fichier est dans le dossier <code class=\"i\">dist</code> : <code class=\"i\">Sakuri-{v}.AppImage</code>. Lance-le depuis le terminal, ou fais un clic droit → Propriétés → Autorisations → « Est exécutable », puis double-clique.": "The file is in the <code class=\"i\">dist</code> folder: <code class=\"i\">Sakuri-{v}.AppImage</code>. Launch it from the terminal, or right-click → Properties → Permissions → “Is executable”, then double-click.",
+  "Si l’AppImage ne démarre pas : sudo dnf install fuse-libs. En dernier recours, ajoute --no-sandbox à la fin de la commande.": "If the AppImage does not start: sudo dnf install fuse-libs. As a last resort, add --no-sandbox at the end of the command.",
+  "Mettre à jour Sakuri": "Update Sakuri",
+  "Télécharge à nouveau <code class=\"i\">sakuri-linux.zip</code> et décompresse-le dans un <b>nouveau dossier</b>.": "Download <code class=\"i\">sakuri-linux.zip</code> again and extract it into a <b>new folder</b>.",
+  "Ouvre un terminal dedans (touche <b>F4</b> dans Dolphin) et lance <code class=\"i\">bash construire.sh</code>.": "Open a terminal in it (<b>F4</b> key in Dolphin) and run <code class=\"i\">bash construire.sh</code>.",
+  "Remplace l'ancien AppImage par le nouveau. Tes favoris, ton historique et tes réglages sont conservés.": "Replace the old AppImage with the new one. Your bookmarks, history and settings are kept.",
+  "Configuration requise": "System requirements",
+  "<b>Android :</b> Android 10 ou plus récent, quelques Mo d’espace libre.": "<b>Android:</b> Android 10 or newer, a few MB of free space.",
+  "<b>Linux :</b> un PC 64 bits (x86_64), Node.js et npm pour la compilation (le guide l’installe), et quelques centaines de Mo d’espace libre pendant la construction.": "<b>Linux:</b> a 64-bit PC (x86_64), Node.js and npm for the build (the guide installs them), and a few hundred MB of free space during the build.",
+  "<b>Testé sur :</b> Nobara (Fedora) avec KDE Plasma. Les autres distributions ne sont pas testées.": "<b>Tested on:</b> Nobara (Fedora) with KDE Plasma. Other distributions have not been tested.",
+  "Vérifier un fichier": "Verify a file",
+  "Compare l’empreinte affichée ci-dessus avec celle de ton fichier téléchargé. Si elles diffèrent, le fichier a été modifié ou mal téléchargé : ne l’installe pas.": "Compare the fingerprint shown above with the one of your downloaded file. If they differ, the file was modified or badly downloaded: do not install it.",
+  "Sur Linux, dans un terminal : <code class=\"i\">sha256sum Sakuri.apk</code>": "On Linux, in a terminal: <code class=\"i\">sha256sum Sakuri.apk</code>",
+  "Désinstaller et supprimer tes données": "Uninstall and delete your data",
+  "<b>Android :</b> appui long sur l’icône de Sakuri → Désinstaller. Les favoris et l’historique sont supprimés avec l’application.": "<b>Android:</b> long-press the Sakuri icon → Uninstall. Bookmarks and history are deleted with the app.",
+  "<b>Linux :</b> supprime le fichier AppImage. Pour effacer aussi tes données, supprime le dossier <code class=\"i\">~/.config/Sakuri</code> (favoris, historique, réglages).": "<b>Linux:</b> delete the AppImage file. To also erase your data, delete the <code class=\"i\">~/.config/Sakuri</code> folder (bookmarks, history, settings).",
+  "Avant de désinstaller, tu peux aussi effacer tes données depuis Paramètres → Effacer les données de navigation.": "Before uninstalling, you can also clear your data from Settings (Paramètres) → Clear browsing data (Effacer les données de navigation).",
+  "Linux, Windows, Android et site : la version la plus récente est en haut.": "Linux, Windows, Android and site: the newest version is at the top.",
+  "Filtrer le journal des versions": "Filter the version log",
+  "Dernière version": "Latest version",
+  "Nouvelles fonctionnalités": "New features",
+  "Améliorations": "Improvements",
+  "Aucune.": "None.",
+  "Corrections": "Fixes",
+  "Plusieurs fenêtres Sakuri en même temps : relancer Sakuri ouvre une nouvelle fenêtre indépendante, avec ses propres onglets, sans fermer les autres": "Several Sakuri windows at the same time: launching Sakuri again opens a new, independent window with its own tabs, without closing the others",
+  "Les données sont écrites sur le disque avant d’être validées, et un fichier illisible est mis de côté (.corrompu) au lieu d’être écrasé": "Data is written to disk before being committed, and an unreadable file is set aside (.corrompu) instead of being overwritten",
+  "Adresses : 256.1.1.1 n’est plus pris pour une adresse ; [::1]:8080 et les noms de domaine internationaux s’ouvrent au lieu de lancer une recherche": "Addresses: 256.1.1.1 is no longer taken for an address; [::1]:8080 and international domain names now open instead of starting a search",
+  "Téléchargements : un nom très long garde son extension, les faux noms trompeurs sont nettoyés, archive.tar.gz devient archive (1).tar.gz": "Downloads: a very long name keeps its extension, misleading fake names are cleaned up, archive.tar.gz becomes archive (1).tar.gz",
+  "Vidéo en plein écran : on en sort en changeant ou fermant l’onglet (la barre du haut restait cachée)": "Full-screen video: you now leave it when switching or closing the tab (the top bar used to stay hidden)",
+  "Mode lecture : « Rouvrir l’onglet fermé » et la mise en veille retrouvent l’article": "Reader mode: “Reopen closed tab” and tab sleeping now find the article again",
+  "Certaines connexions et paiements qui ouvrent une fenêtre vide fonctionnent": "Some logins and payments that open a blank window now work",
+  "Groupes d’onglets : le double-clic pour renommer ne replie plus le groupe": "Tab groups: double-clicking to rename no longer collapses the group",
+  "Favoris et historique : suppression possible même avec une adresse très longue ; Échap annule le renommage d’un favori": "Bookmarks and history: deletion works even with a very long address; Escape cancels renaming a bookmark",
+  "Favori sans titre visible dans le menu ⋮ ; flèche ↑ des menus ; une seule demande d’autorisation caméra / position ; retrait d’extension plus prudent ; nom de l’AppImage correct dans Paramètres": "Untitled bookmark visible in the ⋮ menu; ↑ arrow in menus; a single camera / location permission prompt; safer extension removal; correct AppImage name in Settings",
+  "Connexion à un compte Google : Sakuri se présente comme Firefox sur les pages de connexion de Google, avec un réglage (Paramètres → Confidentialité) pour l’étendre à tous les sites Google ou le désactiver": "Google account sign-in: Sakuri presents itself as Firefox on Google’s sign-in pages, with a setting (Settings → Privacy) to extend it to all Google sites or turn it off",
+  "Onglets privés : rien dans l’historique, pas de cache": "Private tabs: nothing in history, no cache",
+  "Bloqueur de pubs et de traqueurs, avec le renfort pour les pubs vidéo de YouTube": "Ad and tracker blocker, with extra help for YouTube video ads",
+  "Mode lecture pour lire un article sans distraction": "Reader mode to read an article without distraction",
+  "Groupes d’onglets colorés": "Colored tab groups",
+  "Mode clair, sombre ou automatique dans Paramètres → Apparence": "Light, dark or automatic mode in Settings → Appearance",
+  "Un secret caché sur l’accueil": "A hidden secret on the home page",
+  "Interface en violet nuit dans un onglet privé": "Night-violet interface in a private tab",
+  "Réglage pour activer ou couper le bloqueur de pubs, avec le nombre d’éléments bloqués": "Setting to turn the ad blocker on or off, with the number of blocked items",
+  "Pubs YouTube : le bloqueur retire les annonces des réponses de YouTube et avance celles qui passent encore": "YouTube ads: the blocker removes ads from YouTube’s responses and skips those that still get through",
+  "Détection de bloqueur de YouTube désamorcée": "YouTube’s ad blocker detection defused",
+  "Nouveau secret caché avec le Code Konami : un mini-jeu à découvrir": "New hidden secret with the Konami code: a mini-game to discover",
+  "Les boutons de fenêtre et les menus suivent le mode sombre": "Window buttons and menus follow dark mode",
+  "Les données chiffrées ne sont plus jamais écrasées si le trousseau ne répond pas au lancement": "Encrypted data is never overwritten if the keyring does not answer at launch",
+  "Deux téléchargements du même nom en même temps n’écrasent plus le même fichier": "Two downloads with the same name at the same time no longer overwrite the same file",
+  "Première version pour téléphone": "First version for phones",
+  "Onglets, favoris, historique et téléchargements": "Tabs, bookmarks, history and downloads",
+  "Recherche dans la page et suggestions dans la barre d’adresse": "Find in page and suggestions in the address bar",
+  "Thème Hanami en quatre couleurs, avec mode sombre automatique": "Hanami theme in four colors, with automatic dark mode",
+  "Choix du moteur de recherche": "Choice of search engine",
+  "Plein écran pour les vidéos": "Full screen for videos",
+  "Import des favoris et de l’historique depuis Firefox": "Import of bookmarks and history from Firefox",
+  "Chiffrement des données avec le trousseau du système": "Data encryption with the system keyring",
+  "Menus aux couleurs de Sakuri": "Menus in Sakuri’s colors",
+  "Message de mise à jour au lancement": "Update message at launch",
+  "Boutons de fenêtre intégrés à la barre d’onglets": "Window buttons built into the tab bar",
+  "Détection des profils Firefox installés en Flatpak ou Snap": "Detection of Firefox profiles installed as Flatpak or Snap",
+  "Instructions de mise à jour dans Paramètres → À propos": "Update instructions in Settings → About",
+  "Page d’accueil personnalisée enregistrée correctement dans les paramètres": "Custom home page now saved correctly in the settings",
+  "En-tête plus compact sur téléphone : le menu défile sur une seule ligne au lieu d’occuper trois lignes": "More compact header on phones: the menu scrolls on a single line instead of taking up three lines",
+  "Le journal des versions du site ne garde que les vraies modifications du site (les versions de Sakuri ont leurs propres onglets Linux et Android)": "The site’s changelog now only keeps real changes to the site (Sakuri’s versions have their own Linux and Android tabs)",
+  "Le bouton « retour en haut » est remonté pour ne plus se superposer au badge Netlify, sur ordinateur et sur téléphone": "The “back to top” button moved up so it no longer overlaps the Netlify badge, on desktop and on phones",
+  "Les commandes du guide de compilation passent à la ligne sur téléphone au lieu de se glisser sous le bouton « Copier »": "Build guide commands now wrap on phones instead of sliding under the “Copy” button",
+  "La touche Échap ferme maintenant les petites fenêtres secrètes": "The Escape key now closes the small secret windows",
+  "Nouvelles captures dans la galerie (onglet privé, mode lecture, paramètres)": "New screenshots in the gallery (private tab, reader mode, settings)",
+  "Taille et empreinte SHA-256 des téléchargements calculées automatiquement à partir du vrai fichier quand le site est en ligne": "Size and SHA-256 fingerprint of the downloads are computed automatically from the real file when the site is online",
+  "Pages légales et liste des fonctionnalités mises à jour": "Legal pages and feature list updated",
+  "Empreintes SHA-256 des téléchargements, avec bouton « Copier » et explication pour les vérifier": "SHA-256 fingerprints of the downloads, with a “Copy” button and an explanation on how to check them",
+  "Configuration requise pour Android et Linux": "System requirements for Android and Linux",
+  "Guide pour désinstaller Sakuri et supprimer ses données": "Guide to uninstall Sakuri and delete your data",
+  "FAQ : pourquoi il n’y a pas de version Windows, vérifier un fichier, désinstaller, signaler un bug": "FAQ: why there is no Windows version, verifying a file, uninstalling, reporting a bug",
+  "Lien « Aller au contenu » pour naviguer au clavier": "“Skip to content” link to navigate with the keyboard",
+  "Mise en page propre à l’impression": "Print-friendly layout",
+  "Aperçu du lien lors d’un partage (titre et description)": "Link preview when sharing (title and description)",
+  "Mention des logiciels utilisés (Electron, Chromium) dans le pied de page": "Mention of the software used (Electron, Chromium) in the footer",
+  "Message de secours avec liens de téléchargement quand JavaScript est désactivé (la page restait vide)": "Fallback message with download links when JavaScript is disabled (the page used to stay empty)",
+  "Vraies captures de l’interface (Linux 1.1.1 et Android 1.0.0) dans l’en-tête, la section Android et la galerie": "Real screenshots of the interface (Linux 1.1.1 and Android 1.0.0) in the header, the Android section and the gallery",
+  "Journal des versions avec trois filtres : Linux, Android et Site": "Version log with three filters: Linux, Android and Site",
+  "Bouton pour passer du mode clair au mode sombre": "Button to switch between light and dark mode",
+  "Versions, dates et tailles de fichiers mises à jour": "Versions, dates and file sizes updated",
+  "Galerie avec agrandissement des images": "Gallery with image enlargement",
+  "Première version du site : présentation, téléchargements, guide de compilation Linux, FAQ": "First version of the site: presentation, downloads, Linux build guide, FAQ",
+  "Pages légales : confidentialité, conditions d’utilisation, cookies, directives de participation, marque et logo": "Legal pages: privacy, terms of use, cookies, participation guidelines, brand and logo",
+  "Inscription aux actus (démonstration, rien n’est enregistré)": "News sign-up (demo, nothing is saved)",
+  "Actualités": "News",
+  "Suis les nouveautés de Sakuri": "Follow Sakuri’s news",
+  "Reçois un message à chaque nouvelle version.": "Get a message for every new version.",
+  "Adresse e-mail": "Email address",
+  "ton@adresse.fr": "you@example.com",
+  "Je m'inscris": "Sign me up",
+  "Questions fréquentes": "Frequently asked questions",
+  "Sakuri est-il disponible sur le Play Store ou un site officiel ?": "Is Sakuri available on the Play Store or an official website?",
+  "Non. C’est un projet personnel : le fichier Android se télécharge ici, et la version Linux se construit sur ton ordinateur.": "No. It is a personal project: the Android file downloads here, and the Linux version is built on your computer.",
+  "Puis-je me connecter à mes comptes (Gmail, YouTube, Discord…) ?": "Can I sign in to my accounts (Gmail, YouTube, Discord…)?",
+  "Oui, comme dans n’importe quel navigateur. Sur Linux, tes données sont chiffrées avec le trousseau de ta session, ce qui protège un disque ou une sauvegarde copiés, pas une session déjà ouverte. Sur Android, la connexion à Google peut être refusée par le moteur du téléphone.": "Yes, like in any browser. On Linux, your data is encrypted with your session’s keyring, which protects a copied disk or backup, not a session that is already open. On Android, signing in to Google may be refused by the phone’s engine.",
+  "La navigation privée me rend-elle anonyme ?": "Does private browsing make me anonymous?",
+  "Non. Elle ne garde ni historique ni cookies après la fermeture, mais les sites et ton fournisseur d’accès peuvent toujours voir ton activité. Sur Linux, elle utilise une fenêtre à part, avec des cookies isolés. Sur Android, un onglet privé ne garde rien dans l’historique ni dans le cache, mais ses cookies sont partagés avec les autres onglets.": "No. It keeps no history or cookies after closing, but websites and your internet provider can still see your activity. On Linux, it uses a separate window with isolated cookies. On Android, a private tab keeps nothing in history or cache, but its cookies are shared with the other tabs.",
+  "Pourquoi mon téléphone affiche-t-il un avertissement à l’installation ?": "Why does my phone show a warning when installing?",
+  "Parce que l’application ne vient pas du Play Store. Autorise l’installation depuis l’application que tu utilises, puis choisis « Installer quand même ».": "Because the app does not come from the Play Store. Allow the installation from the app you are using, then choose “Install anyway”.",
+  "Comment changer de mode clair ou sombre ?": "How do I switch between light and dark mode?",
+  "Sur Linux comme sur Android, ouvre Paramètres → Apparence et choisis Clair, Sombre ou Automatique. Cela change l’interface de Sakuri, pas les sites que tu visites.": "On Linux as on Android, open Settings (Paramètres) → Appearance (Apparence) and choose Light, Dark or Automatic. This changes Sakuri’s interface, not the websites you visit.",
+  "Comment mettre Sakuri à jour ?": "How do I update Sakuri?",
+  "Sur Android, installe le nouvel APK par-dessus l’ancien. Sur Linux, télécharge le nouveau projet, relance la compilation et remplace l’ancien AppImage : tes favoris et ton historique sont conservés.": "On Android, install the new APK over the old one. On Linux, download the new project, run the build again and replace the old AppImage: your bookmarks and history are kept.",
+  "Pourquoi la version Android a-t-elle moins de fonctions ?": "Why does the Android version have fewer features?",
+  "Elle est plus récente et reprend les fonctions de la version Linux au fil des mises à jour. Certaines, comme les extensions, dépendent de ce que le moteur du téléphone permet.": "It is more recent and picks up the features of the Linux version over time. Some, like extensions, depend on what the phone’s engine allows.",
+  "Comment savoir que le fichier n’a pas été modifié ?": "How do I know the file has not been modified?",
+  "Chaque téléchargement a une empreinte SHA-256 affichée dans la section Téléchargements. Compare-la avec celle de ton fichier : si elle est différente, ne l’installe pas.": "Each download has a SHA-256 fingerprint shown in the Downloads section. Compare it with the one of your file: if it is different, do not install it.",
+  "Comment désinstaller Sakuri et supprimer mes données ?": "How do I uninstall Sakuri and delete my data?",
+  "Sur Android, désinstalle l’application : ses données partent avec. Sur Linux, supprime l’AppImage et le dossier ~/.config/Sakuri. Les étapes sont dans la section Téléchargements.": "On Android, uninstall the app: its data goes with it. On Linux, delete the AppImage and the ~/.config/Sakuri folder. The steps are in the Downloads section.",
+  "J’ai trouvé un bug, que faire ?": "I found a bug, what should I do?",
+  "Dis-le à l’auteur du projet en précisant ton appareil, ton système, la version de Sakuri et les étapes pour reproduire le problème. Cela aide beaucoup à le corriger.": "Tell the project’s author, including your device, your system, the Sakuri version and the steps to reproduce the problem. It helps a lot to fix it.",
+  "Le site collecte-t-il des données ?": "Does the site collect data?",
+  "Non : aucun cookie, aucun suivi, aucune publicité. Le détail est dans la déclaration de confidentialité en bas de page.": "No: no cookies, no tracking, no ads. The details are in the privacy statement at the bottom of the page.",
+  "← Retour au site": "← Back to the site",
+  "Déclaration de confidentialité": "Privacy statement",
+  "Dernière mise à jour : 5 novembre 2026": "Last updated: November 5, 2026",
+  "Ce site présente Sakuri Browser, un projet personnel. Il est conçu pour collecter le moins de données possible : aucune.": "This site presents Sakuri Browser, a personal project. It is designed to collect as little data as possible: none.",
+  "Ce que le site ne fait pas": "What the site does not do",
+  "Aucun cookie, aucun traceur, aucune publicité.": "No cookies, no trackers, no ads.",
+  "Aucun outil de mesure d'audience.": "No audience measurement tool.",
+  "Aucune police, image ni script chargés depuis un autre site : tout est dans la page.": "No fonts, images or scripts loaded from another site: everything is in the page.",
+  "Formulaire d'actualités": "News form",
+  "Le champ d’inscription aux actualités n’est pas relié à un service d’envoi. Dans cette version, l’adresse saisie n’est ni enregistrée ni transmise.": "The news sign-up field is not connected to a sending service. In this version, the address entered is neither saved nor sent anywhere.",
+  "Le navigateur Sakuri": "The Sakuri browser",
+  "Sakuri garde tes favoris, ton historique et tes réglages sur ton appareil, et n'envoie rien à un serveur de Sakuri. Sur Linux, ces fichiers sont chiffrés avec le trousseau de ta session quand il est disponible. Les sites que tu visites, eux, ont leurs propres règles.": "Sakuri keeps your bookmarks, history and settings on your device, and sends nothing to a Sakuri server. On Linux, these files are encrypted with your session’s keyring when it is available. The sites you visit have their own rules.",
+  "Contact": "Contact",
+  "Pour toute question sur cette déclaration, contacte l'auteur du site.": "For any question about this statement, contact the site’s author.",
+  "Conditions d'utilisation": "Terms of use",
+  "En téléchargeant ou en utilisant Sakuri Browser, tu acceptes les conditions suivantes.": "By downloading or using Sakuri Browser, you accept the following terms.",
+  "Un projet personnel": "A personal project",
+  "Sakuri est un navigateur créé à titre personnel. Il n'est pas un produit commercial et n'est pas publié sur une boutique d'applications.": "Sakuri is a browser made on a personal basis. It is not a commercial product and is not published on an app store.",
+  "Fourni tel quel": "Provided as is",
+  "Le logiciel est fourni « en l'état », sans garantie d'aucune sorte, notamment de bon fonctionnement, de disponibilité ou d'adéquation à un usage particulier. Tu l'utilises à tes risques. L'auteur ne peut pas être tenu responsable des pertes de données ou des dommages liés à son usage.": "The software is provided “as is”, without warranty of any kind, including proper operation, availability or fitness for a particular purpose. You use it at your own risk. The author cannot be held responsible for data loss or damage related to its use.",
+  "Installation": "Installation",
+  "L'application Android n'est pas signée pour le Play Store : ton téléphone peut afficher des avertissements à l'installation.": "The Android app is not signed for the Play Store: your phone may show warnings when installing.",
+  "La version Linux se construit sur ta machine à partir des fichiers du projet.": "The Linux version is built on your machine from the project files.",
+  "Ne télécharge Sakuri que depuis ce site ou depuis la personne qui te l'a transmis.": "Only download Sakuri from this site or from the person who passed it to you.",
+  "Navigation privée et protection": "Private browsing and protection",
+  "Le mode privé de Sakuri n'enregistre pas l'historique et efface les données de la session à sa fermeture. Il ne rend pas anonyme : les sites, ton fournisseur d'accès et ton réseau peuvent toujours voir ton activité.": "Sakuri’s private mode does not record history and erases the session’s data when it closes. It does not make you anonymous: websites, your internet provider and your network can still see your activity.",
+  "Ce que tu t'engages à ne pas faire": "What you agree not to do",
+  "Utiliser Sakuri pour des activités illégales.": "Use Sakuri for illegal activities.",
+  "Présenter Sakuri comme un produit d'une autre entreprise ou comme officiel.": "Present Sakuri as a product of another company or as official.",
+  "Composants tiers": "Third-party components",
+  "Sakuri s'appuie sur des logiciels libres, dont Electron et Chromium sur Linux et Windows et le moteur WebView d'Android. Leurs licences respectives s'appliquent à ces composants.": "Sakuri relies on free software, including Electron and Chromium on Linux and Windows and Android’s WebView engine. Their respective licenses apply to these components.",
+  "Modifications": "Changes",
+  "Ces conditions peuvent changer. La date de mise à jour indique la dernière révision.": "These terms may change. The update date shows the latest revision.",
+  "Politique relative aux cookies": "Cookie policy",
+  "Ce site n'utilise aucun cookie et ne stocke aucune information sur ton appareil. Il n'y a donc rien à accepter ni à refuser.": "This site uses no cookies and stores no information on your device. There is therefore nothing to accept or refuse.",
+  "Dans le navigateur Sakuri": "In the Sakuri browser",
+  "Les sites que tu visites avec Sakuri peuvent déposer leurs propres cookies, comme dans tout navigateur. Tu peux les supprimer à tout moment : Paramètres → Effacer les données de navigation.": "The sites you visit with Sakuri may set their own cookies, as in any browser. You can delete them at any time: Settings (Paramètres) → Clear browsing data (Effacer les données de navigation).",
+  "En navigation privée sur Linux et Windows, les cookies sont isolés et supprimés à la fermeture de la fenêtre.": "In private browsing on Linux and Windows, cookies are isolated and deleted when the window closes.",
+  "Sur Android, un onglet privé ne garde ni historique ni cache, mais les cookies sont partagés avec les autres onglets : ils restent jusqu'à ce que tu les effaces dans Paramètres.": "On Android, a private tab keeps no history or cache, but cookies are shared with the other tabs: they stay until you clear them in Settings.",
+  "Directives de participation": "Participation guidelines",
+  "Sakuri est un petit projet à échelle humaine. Si tu aides à le tester ou à le faire connaître, voici l'esprit attendu.": "Sakuri is a small, human-scale project. If you help test it or spread the word, here is the spirit expected.",
+  "Reste respectueux et bienveillant avec les autres.": "Stay respectful and kind to others.",
+  "Décris les problèmes avec précision : appareil, système, étapes pour les reproduire.": "Describe problems precisely: device, system, steps to reproduce them.",
+  "Ne partage pas de données personnelles, les tiennes comme celles des autres.": "Do not share personal data, yours or other people’s.",
+  "Ne diffuse pas de copies modifiées de Sakuri en les présentant comme officielles.": "Do not distribute modified copies of Sakuri presenting them as official.",
+  "Marque et logo": "Brand and logo",
+  "Le nom « Sakuri », le logo en fleur de cerisier et la mascotte appartiennent à l'auteur du projet.": "The name “Sakuri”, the cherry blossom logo and the mascot belong to the project’s author.",
+  "Ce que tu peux faire": "What you can do",
+  "Mentionner Sakuri et en parler librement.": "Mention Sakuri and talk about it freely.",
+  "Utiliser le logo pour renvoyer vers ce site, sans le modifier.": "Use the logo to link to this site, without modifying it.",
+  "Ce qui n'est pas permis": "What is not allowed",
+  "Modifier le logo ou l'utiliser pour un autre produit.": "Modify the logo or use it for another product.",
+  "Laisser entendre que tu fais partie du projet ou que tu es soutenu par lui.": "Suggest that you are part of the project or supported by it.",
+  "Autres marques": "Other brands",
+  "Firefox, Chrome, Chromium, Google, Android, Linux, Electron et Nobara sont des marques ou noms de leurs propriétaires respectifs. Sakuri n'est affilié à aucun d'entre eux et n'est ni approuvé ni parrainé par eux.": "Firefox, Chrome, Chromium, Google, Android, Linux, Electron and Nobara are trademarks or names of their respective owners. Sakuri is not affiliated with any of them and is neither approved nor sponsored by them.",
+  "Un navigateur au parfum de cerisier en fleurs.": "A browser with the scent of cherry blossoms.",
+  "Le site": "The site",
+  "Informations légales": "Legal information",
+  "Fait avec Electron et Chromium sur Linux et Windows, et le WebView d’Android sur téléphone. Ces logiciels libres gardent leurs propres licences.": "Made with Electron and Chromium on Linux and Windows, and Android’s WebView on phones. These free software projects keep their own licenses.",
+  "Retour en haut de la page": "Back to the top of the page",
+  "Image agrandie": "Enlarged image",
+  "Parce que le fichier n’est pas signé numériquement (une signature coûte cher et Sakuri est un projet personnel), et que Windows se méfie des programmes peu connus. Clique sur « Informations complémentaires », puis sur « Exécuter quand même ». Tu peux d’abord comparer l’empreinte SHA-256 du fichier avec celle affichée sur cette page, quand elle y figure.": "Because the file is not digitally signed (a signature is expensive and Sakuri is a personal project), and Windows is wary of little-known programs. Click “More info”, then “Run anyway”. You can first compare the file’s SHA-256 fingerprint with the one shown on this page, when there is one.",
+  "Pourquoi Windows affiche-t-il un avertissement quand je lance Sakuri ?": "Why does Windows show a warning when I start Sakuri?",
+  "Oui, depuis le 10 novembre 2026 : Sakuri pour Windows 1.0.0, un seul fichier .exe sans installation, qui reprend les fonctions de la version Linux. Sakuri est d’abord un projet personnel fait pour mon ordinateur sous Linux : la version Windows est donc une première version, moins testée. Elle a sa propre numérotation.": "Yes, since November 10, 2026: Sakuri for Windows 1.0.0, a single .exe file with no installation, which brings the features of the Linux version. Sakuri is first of all a personal project made for my Linux computer, so the Windows version is a first version, less tested. It has its own numbering.",
+  "Y a-t-il une version Windows ?": "Is there a Windows version?",
+  "FAQ : une question sur la version Windows et une sur l’avertissement de Windows": "FAQ: a question about the Windows version and one about the Windows warning",
+  "Le secret « Windows arrive bientôt » du pied de page est retiré : la version existe": "The “Windows is coming soon” secret in the footer is removed: the version exists",
+  "Le bouton Windows affiche « Fichier bientôt disponible » tant que le fichier n’est pas en ligne": "The Windows button shows “File coming soon” until the file is online",
+  "Filtre Windows dans le journal des versions, et plateforme Windows sur les cartes de fonctionnalités": "Windows filter in the version log, and Windows platform on the feature cards",
+  "Section Windows dans les téléchargements : étapes d’installation, avertissement SmartScreen, configuration requise et désinstallation": "Windows section in the downloads: installation steps, SmartScreen warning, system requirements and uninstalling",
+  "Police Noto Sans JP embarquée dans l’application : le texte s’affiche de la même façon sur toutes les machines, avec ou sans cette police installée": "Noto Sans JP font bundled in the app: text looks the same on every machine, with or without that font installed",
+  "Identité Firefox pour Windows lors de la connexion à un compte Google": "Windows Firefox identity when signing in to a Google account",
+  "Données chiffrées avec le chiffrement de Windows": "Data encrypted with Windows encryption",
+  "Les boutons réduire, agrandir et fermer sont dessinés par Sakuri dans la rangée d’onglets": "The minimize, maximize and close buttons are drawn by Sakuri in the tab row",
+  "Reprend les fonctions de la version Linux 1.3.2 : onglets épinglés, groupes et onglets fermés récemment, favoris et barre de favoris, historique, téléchargements, mode lecture, navigation privée, bloqueur de pubs, extensions, import depuis Firefox, mode clair ou sombre, français et anglais": "Brings the features of Linux version 1.3.2: pinned tabs, groups and recently closed tabs, bookmarks and bookmarks bar, history, downloads, reader mode, private browsing, ad blocker, extensions, Firefox import, light or dark mode, French and English",
+  "Première version de Sakuri pour Windows : un seul fichier .exe, sans installation": "First version of Sakuri for Windows: a single .exe file, no installation",
+  "Fichier bientôt disponible": "File coming soon",
+  "<b>Windows :</b> supprime le fichier .exe. Pour effacer aussi tes données, supprime le dossier <code class=\"i\">%APPDATA%\\Sakuri</code> (favoris, historique, réglages).": "<b>Windows:</b> delete the .exe file. To also erase your data, delete the <code class=\"i\">%APPDATA%\\Sakuri</code> folder (bookmarks, history, settings).",
+  "<b>Windows :</b> Windows 10 ou plus récent, 64 bits. Le fichier est autonome : rien à installer, pas besoin de Node.js.": "<b>Windows:</b> Windows 10 or newer, 64-bit. The file is self-contained: nothing to install, no Node.js needed.",
+  "Sur Windows, dans PowerShell :": "On Windows, in PowerShell:",
+  "Windows 10 ou plus récent, 64 bits. C'est une première version, moins testée que celle de Linux : des défauts sont possibles.": "Windows 10 or newer, 64-bit. This is a first version, less tested than the Linux one: defects are possible.",
+  "Pour mettre à jour, remplace l'ancien .exe par le nouveau : favoris, historique et réglages sont conservés.": "To update, replace the old .exe with the new one: bookmarks, history and settings are kept.",
+  "Si Windows affiche « Windows a protégé votre ordinateur » (SmartScreen), clique sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b> : le fichier n'est pas signé.": "If Windows shows “Windows protected your PC” (SmartScreen), click <b>More info</b>, then <b>Run anyway</b>: the file is not signed.",
+  "Ouvre le dossier <b>dist</b> : le fichier <b>.exe</b> est dedans. Double-clique dessus : il n'y a rien à installer, Sakuri se lance directement.": "Open the <b>dist</b> folder: the <b>.exe</b> file is inside. Double-click it: there is nothing to install, Sakuri starts right away.",
+  "Télécharge <b>sakuri-windows.zip</b> et décompresse-le (clic droit → Extraire tout) dans un dossier de ton choix (Documents, Bureau…).": "Download <b>sakuri-windows.zip</b> and extract it (right-click → Extract all) into a folder of your choice (Documents, Desktop…).",
+  "Installer sur Windows": "Install on Windows",
+  "Télécharger pour Windows": "Download for Windows",
+  "Code Konami trouvé !": "Konami code found!",
+  "Tu as trouvé le message secret de Sakuri. Les cerisiers fleurissent pour toi pendant quelques secondes. 🌸": "You found Sakuri’s secret message. The cherry trees bloom for you for a few seconds. 🌸",
+  "Merci !": "Thanks!",
+  "Télécharger pour Android": "Download for Android",
+  "Télécharger les fichiers du projet": "Download the project files",
+  "Sakuri est un projet personnel, sans lien avec Mozilla, Google ou toute autre entreprise. Les autres marques citées appartiennent à leurs propriétaires. © <span id=\"year\">{y}</span> Sakuri. Sans publicité, sans suivi.": "Sakuri is a personal project, unrelated to Mozilla, Google or any other company. The other brands mentioned belong to their owners. © <span id=\"year\">{y}</span> Sakuri. No ads, no tracking.",
+  "Sakuri est-il disponible en anglais ?": "Is Sakuri available in English?",
+};
+</script>
+
+<script>
+(() => {
+  'use strict';
+  document.body.classList.remove('no-js');
+  const $ = (id) => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  // ───────── Langue ─────────
+  // Détection : ?lang=fr|en dans l'adresse, sinon la langue préférée du navigateur (français → français, sinon anglais).
+  // Rien n'est enregistré sur l'appareil : le choix manuel est gardé dans l'adresse (?lang=en), pas dans le navigateur.
+  let LANG = 'fr';
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    const pref = ((navigator.languages && navigator.languages[0]) || navigator.language || 'fr').toLowerCase();
+    LANG = q === 'fr' || q === 'en' ? q : pref.startsWith('fr') ? 'fr' : 'en';
+  } catch (e) { LANG = 'fr'; }
+  const MONTHS = { janvier: 'January', février: 'February', mars: 'March', avril: 'April', mai: 'May', juin: 'June', juillet: 'July', août: 'August', septembre: 'September', octobre: 'October', novembre: 'November', décembre: 'December' };
+  const PATTERNS = [
+    [/^(\d{1,2})(?:er)? (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) (\d{4})$/, (m) => MONTHS[m[2]] + ' ' + Number(m[1]) + ', ' + m[3]],
+    [/^(\d+(?:,\d+)?) (Ko|Mo)$/, (m) => m[1].replace(',', '.') + ' ' + (m[2] === 'Ko' ? 'KB' : 'MB')],
+    [/^Agrandir : (.+)$/, (m) => 'Enlarge: ' + tr(m[1])],
+    [/^Voir les nouveautés de la version (.+)$/, (m) => 'See what’s new in version ' + m[1]],
+    [/^Sakuri (\S+) sur Linux\. Rendu de l’interface réelle, avec des données d’exemple\.$/, (m) => 'Sakuri ' + m[1] + ' on Linux. A render of the real interface, with sample data.'],
+    [/^(.+) \((Linux|Android|Thèmes)\)$/, (m) => tr(m[1]) + ' (' + tr(m[2]) + ')'],
+    [/^(.+) · (.+)$/, (m) => tr(m[1]) + ' · ' + tr(m[2])],
+  ];
+  function tr(s) {
+    if (LANG !== 'en' || typeof s !== 'string') return s;
+    if (Object.prototype.hasOwnProperty.call(EN_DICT, s)) return EN_DICT[s];
+    for (const [re, fn] of PATTERNS) { const m = re.exec(s); if (m) return fn(m); }
+    return s;
+  }
+  const t = tr;
+  const MISS = new Set();
+  const norm = (x) => x.replace(/\s+/g, ' ').trim();
+  const hasLetters = (x) => /\p{L}{2}/u.test(x);
+  const BLOCKSEL = 'div,p,ul,ol,li,section,article,h1,h2,h3,h4,h5,h6,dl,dt,dd,figure,figcaption,header,nav,form,details,summary,table,dialog';
+  const INLINE = new Set(['a', 'b', 'strong', 'em', 'code', 'kbd', 'time', 'br', 'mark', 'u']);
+  const SKIP = new Set(['script', 'style', 'svg', 'noscript', 'template']);
+  function trAttrs(e) {
+    for (const a of ['aria-label', 'title', 'placeholder', 'alt']) {
+      const v = e.getAttribute(a);
+      if (!v) continue;
+      const n = norm(v), r = tr(n);
+      if (r !== n) e.setAttribute(a, r); else if (hasLetters(n)) MISS.add('[' + a + '] ' + n);
+    }
+  }
+  // Traduit tous les textes d'une partie de la page (on remonte à l'élément qui contient une phrase entière).
+  function trTree(root) {
+    if (LANG !== 'en') return;
+    for (const e of root.children) {
+      if (SKIP.has(e.tagName.toLowerCase()) || e.hasAttribute('lang')) continue; // lang="ja" (桜) et boutons de langue : jamais traduits
+      trAttrs(e);
+      if (!e.textContent.trim()) { if (e.children.length) trTree(e); continue; }
+      if (!e.querySelector(BLOCKSEL) && !e.querySelector('svg,button,input,img,select,textarea')) {
+        // Parties qui changent d'une version / d'une année à l'autre : remplacées par un jeton pour retrouver la phrase dans le dictionnaire.
+        const raw = norm(e.innerHTML);
+        const toks = [[/Sakuri-\d+\.\d+\.\d+\.AppImage/, 'Sakuri-{v}.AppImage'], [/<span id="year">\d{4}<\/span>/, '<span id="year">{y}</span>']].map(([re, tok]) => [re.exec(raw), tok]).filter(([m]) => m);
+        let key = raw;
+        for (const [m, tok] of toks) key = key.replace(m[0], tok);
+        let r = tr(key);
+        if (r !== key) for (const [m, tok] of toks) r = r.split(tok).join(m[0]);
+        if (r !== key) { e.innerHTML = r; e.querySelectorAll('*').forEach(trAttrs); continue; }
+        if ([...e.children].every((c) => INLINE.has(c.tagName.toLowerCase())) && [...e.childNodes].some((n) => n.nodeType === 3 && hasLetters(n.nodeValue))) MISS.add(key);
+      }
+      for (const n of [...e.childNodes]) {
+        if (n.nodeType !== 3) continue;
+        const k = norm(n.nodeValue);
+        if (!k) continue;
+        const r = tr(k);
+        if (r !== k) n.nodeValue = n.nodeValue.replace(k, r); else if (e.querySelector('svg,button,input,img') && hasLetters(k)) MISS.add(k);
+      }
+      trTree(e);
+    }
+  }
+  function applyLang() {
+    $('lang').querySelectorAll('button').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.l === LANG));
+      b.addEventListener('click', () => {
+        if (b.dataset.l === LANG) return;
+        const u = new URL(location.href); u.searchParams.set('lang', b.dataset.l); location.href = u.toString();
+      });
+    });
+    if (LANG !== 'en') return;
+    document.documentElement.lang = 'en';
+    const og = document.querySelector('meta[property="og:locale"]'); if (og) og.setAttribute('content', 'en_US');
+    document.querySelectorAll('meta[name="description"], meta[property="og:description"]').forEach((m) => { const n = norm(m.content); const r = tr(n); if (r !== n) m.content = r; else MISS.add('[meta] ' + n); });
+    trTree(document.body);
+    if (/[?&]untranslated\b/.test(location.search)) console.log('Textes sans traduction anglaise (' + MISS.size + ') :', [...MISS]);
+    window.__untranslated = () => [...MISS];
+  }
+
+  const el = (tag, props = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) { if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v); }
+    for (const kid of kids) if (kid) e.append(kid);
+    return e;
+  };
+  const svg = (d, extra = '') => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '1.8'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); s.append(p); return s; };
+  const IC = {
+    globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+    tabs: 'M3 8h7l2-3h9v14H3z', mask: 'M4 8c4-3 12-3 16 0v4c0 4-3 7-8 7s-8-3-8-7zM8 12h2M14 12h2',
+    star: 'M12 4l2.5 5.200 5.700.8-4.100 4 1 5.700L12 17l-5.100 2.700 1-5.700-4.100-4 5.700-.8z', down: 'M12 4v11M7 11l5 5 5-5M5 20h14',
+    shield: 'M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z', puzzle: 'M9 4h4v3a2 2 0 1 1 0 4v0h3v4h-3a2 2 0 1 0-4 0H6v-4h3a2 2 0 1 0 0-4H6V4z',
+    moon: 'M20 14A8 8 0 1 1 10 4a6.500 6.500 0 0 0 10 10z', find: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',
+    list: 'M4 6h16M4 12h16M4 18h10', book: 'M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7v14a2 2 0 0 1 2-2h5z', game: 'M7 9h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-1a4 4 0 0 1 4-4zM8 11v3M6.500 12.500h3',
+    flower: 'M12 3a3 3 0 0 1 0 6 3 3 0 0 1 0-6zM12 15a3 3 0 0 1 0 6 3 3 0 0 1 0-6zM3 12a3 3 0 0 1 6 0 3 3 0 0 1-6 0zM15 12a3 3 0 0 1 6 0 3 3 0 0 1-6 0z'
+  };
+
+  // ── Infos de version ──
+  $('year').textContent = new Date().getFullYear();
+  $('a-ver').textContent = 'Android ' + SITE.android.version; $('a-v2').textContent = SITE.android.version; $('a-date').textContent = SITE.android.date; $('a-size').textContent = SITE.android.taille || '—'; $('a-btn').href = SITE.android.fichier;
+  const NOHASH = 'Calculée automatiquement quand le site est en ligne.';
+  $('a-sha').textContent = SITE.android.sha256 || NOHASH; $('l-sha').textContent = SITE.linux.sha256 || NOHASH;
+  // Taille et empreinte calculées à partir du vrai fichier (site en ligne en https) : elles ne peuvent plus être périmées.
+  const fmtSize = (n) => (n < 1048576 ? Math.round(n / 1024) + ' Ko' : (n / 1048576).toFixed(1).replace('.', ',') + ' Mo');
+  async function autoFacts(spec, shaId, sizeId) {
+    if (!/^https?:$/.test(location.protocol) || !window.crypto || !crypto.subtle) return;
+    try {
+      const r = await fetch(spec.fichier, { cache: 'no-cache' });
+      if (!r.ok) return;
+      const buf = await r.arrayBuffer();
+      const hex = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map((b) => b.toString(16).padStart(2, '0')).join('');
+      $(shaId).textContent = hex;
+      if (sizeId) $(sizeId).textContent = t(fmtSize(buf.byteLength));
+    } catch (e) { /* hors ligne ou fichier absent : on garde les valeurs écrites dans la configuration */ }
+  }
+  // Windows : le fichier est lourd, donc le site ne le télécharge pas pour calculer l'empreinte (elle vient de SITE.windows.sha256).
+  $('w-ver').textContent = 'Windows ' + SITE.windows.version; $('w-v2').textContent = SITE.windows.version; $('w-date').textContent = SITE.windows.date; $('w-size').textContent = SITE.windows.taille || '—'; $('w-btn').href = SITE.windows.fichier;
+  $('w-cmd').textContent = 'Get-FileHash ' + SITE.windows.fichier.split('/').pop();
+  if (SITE.windows.sha256) { $('w-sha').textContent = SITE.windows.sha256; $('w-hash').hidden = false; }
+  async function windowsFile() {
+    if (!/^https?:$/.test(location.protocol)) return;
+    // Fichier hébergé ailleurs (Release GitHub) : pas de vérification possible depuis le site, on garde SITE.windows.taille.
+    if (/^https?:\/\//.test(SITE.windows.fichier)) return;
+    try {
+      const r = await fetch(SITE.windows.fichier, { method: 'HEAD', cache: 'no-cache' });
+      if (!r.ok || /text\/html/.test(r.headers.get('content-type') || '')) throw new Error('absent');
+      const n = Number(r.headers.get('content-length'));
+      if (n > 0) $('w-size').textContent = t(fmtSize(n));
+    } catch (e) {
+      const b = $('w-btn'); b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); $('w-btn-t').textContent = t('Fichier bientôt disponible');
+    }
+  }
+  windowsFile();
+  autoFacts(SITE.android, 'a-sha', 'a-size');
+  autoFacts(SITE.linux, 'l-sha', null);
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
+    const txt = $(b.dataset.copy).textContent;
+    const done = () => { b.textContent = t('Copié !'); setTimeout(() => { b.textContent = t('Copier'); }, 1800); };
+    try { navigator.clipboard.writeText(txt).then(done, () => { b.textContent = t('Sélectionne le texte'); }); } catch (e) { b.textContent = t('Sélectionne le texte'); }
+  }));
+  $('l-ver').textContent = 'Linux ' + SITE.linux.version; $('l-v2').textContent = SITE.linux.version; $('l-date').textContent = SITE.linux.date; $('l-btn').href = SITE.linux.fichier;
+  $('chips').append(el('span', { class: 'chip pl-l' }, el('i'), el('span', { text: 'Linux ' + SITE.linux.version })), el('span', { class: 'chip pl-w' }, el('i'), el('span', { text: 'Windows ' + SITE.windows.version })), el('span', { class: 'chip pl-a' }, el('i'), el('span', { text: 'Android ' + SITE.android.version })));
+
+  // ── Légende de la capture d'accueil et points forts ──
+  $('chips').querySelectorAll('.chip').forEach((c) => { const l = el('a', { href: '#nouveautes', text: c.textContent, 'aria-label': 'Voir les nouveautés de la version ' + c.textContent }); l.style.cssText = 'color:inherit;text-decoration:none'; c.querySelector('span').replaceWith(l); });
+  $('hero-cap').textContent = 'Sakuri ' + SITE.linux.version + ' sur Linux. Rendu de l’interface réelle, avec des données d’exemple.';
+  for (const p of SITE.points) {
+    $('points-list').append(el('article', { class: 'point' }, el('div', { class: 'ic' }, svg(IC[p.i] || IC.flower)), el('h3', { text: p.t }), el('p', { text: p.d })));
+  }
+
+  // ── Fonctionnalités ──
+  for (const f of SITE.fonctions) {
+    $('cards').append(el('article', { class: 'card' },
+      el('div', { class: 'ic' }, svg(IC[f.i] || IC.flower)),
+      el('h3', { text: f.t }), el('p', { text: f.d }),
+      el('div', { class: 'badges' }, ...f.p.map((p) => el('span', { class: 'badge ' + (p === 'Android' ? 'pl-a' : p === 'Windows' ? 'pl-w' : 'pl-l'), text: p })))));
+  }
+
+  // ── Galerie ──
+  const cats = ['Tout', 'Linux', 'Android', 'Thèmes'];
+  let cat = 'Tout';
+  const lb = $('lb'), dlg = $('lightbox');
+  const imgBox = (g, cls) => (g.src ? el('div', { class: 'imgbox' }, el('img', { src: g.src, alt: g.titre + ' (' + g.plateforme + ')', loading: 'lazy' })) : el('div', { class: cls, 'aria-hidden': 'true', lang: 'ja', text: '桜' }));
+  function openLightbox(g) {
+    lb.textContent = '';
+    const close = el('button', { type: 'button', text: t('Fermer') });
+    close.addEventListener('click', () => dlg.close());
+    lb.append(imgBox(g, 'art'), el('div', { class: 'meta' }, el('span', { text: g.titre + ' · ' + g.plateforme + (g.src ? '' : ' (image de remplacement)') }), close));
+    trTree(lb);
+    dlg.showModal();
+  }
+  function drawGallery() {
+    $('gallery').textContent = '';
+    for (const g of SITE.galerie) {
+      if (cat !== 'Tout' && g.plateforme !== cat) continue;
+      const b = el('button', { class: 'shot' + (g.portrait ? ' phone' : ''), type: 'button', 'aria-label': 'Agrandir : ' + g.titre }, imgBox(g, 'art'),
+        el('div', { class: 'cap' }, el('span', { text: g.titre }), el('small', { text: g.src ? g.plateforme : g.plateforme + ' · à venir' })));
+      b.addEventListener('click', () => openLightbox(g));
+      $('gallery').append(b);
+    }
+    trTree($('gallery'));
+  }
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  for (const c of cats) {
+    const b = el('button', { type: 'button', 'aria-pressed': String(c === cat), text: c });
+    b.addEventListener('click', () => { cat = c; $('gtabs').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); drawGallery(); });
+    $('gtabs').append(b);
+  }
+  drawGallery();
+  $('hero-shot').addEventListener('click', () => openLightbox(SITE.galerie[0]));
+  SITE.galerie.filter((g) => g.plateforme === 'Android' && g.src).slice(0, 3).forEach((g) => {
+    const b = el('button', { type: 'button', 'aria-label': 'Agrandir : ' + g.titre }, el('img', { src: g.src, alt: g.titre + ' (Android)', loading: 'lazy', width: '560', height: '1077' }));
+    b.addEventListener('click', () => openLightbox(g));
+    $('phone-row').append(b);
+  });
+
+  // ── Thème du site : suit le système, avec un bouton pour changer pendant la visite (rien n'est enregistré) ──
+  $('theme-btn').addEventListener('click', () => {
+    const r = document.documentElement;
+    const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark';
+  });
+
+  // ── Guide Linux ──
+  const copy = (txt, btn) => {
+    const done = () => { btn.textContent = t('Copié'); setTimeout(() => { btn.textContent = t('Copier'); }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => sel(btn)); else sel(btn);
+  };
+  const sel = (btn) => { const r = document.createRange(); r.selectNodeContents(btn.parentElement.querySelector('span.c')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  const term = (cmd) => { const t = el('div', { class: 'term' }, el('span', { class: 'pr', text: '$ ' }), el('span', { class: 'c', text: cmd })); const b = el('button', { class: 'copy', type: 'button', text: 'Copier', 'aria-label': 'Copier la commande' }); b.addEventListener('click', () => copy(cmd, b)); t.append(b); return t; };
+  const art = (inner) => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 200 120'); s.setAttribute('role', 'img'); s.innerHTML = inner; return s; };
+  const FILE = '<rect x="70" y="14" width="60" height="78" rx="8" fill="#fff" stroke="#e8789b" stroke-width="3"/><path d="M100 24v10m0 6v10m0 6v10" stroke="#c0275a" stroke-width="5" stroke-dasharray="4 5"/>';
+  const TERM = (txt) => `<rect x="18" y="16" width="164" height="88" rx="10" fill="#2b1a24"/><circle cx="32" cy="28" r="4" fill="#f08aab"/><circle cx="46" cy="28" r="4" fill="#e2d8f4"/><circle cx="60" cy="28" r="4" fill="#d6eadb"/>${txt}`;
+  const steps = [
+    { t: 'Télécharge le projet', d: [`Clique sur « Télécharger les fichiers du projet » plus haut. Tu obtiens une archive `, 'sakuri-linux.zip', ` dans ton dossier Téléchargements.`], ill: FILE + '<text x="100" y="108" text-anchor="middle" font-size="12" fill="#7d6571">.zip</text>' },
+    { t: 'Installe Node.js (une seule fois)', d: ['Sakuri se construit avec Node.js. Ouvre Konsole, colle la commande, puis valide avec ton mot de passe.'], cmd: 'sudo dnf install -y nodejs npm', ill: TERM('<text x="30" y="56" font-size="12" fill="#f08aab" font-family="monospace">$ sudo dnf install</text><text x="30" y="74" font-size="12" fill="#ffe9f1" font-family="monospace">nodejs npm</text>') },
+    { t: 'Décompresse l’archive', d: ['Ouvre Dolphin, va dans Téléchargements, fais un clic droit sur l’archive, puis ', 'Extraire → Extraire l’archive ici', '. Un dossier ', 'sakuri', ' apparaît.'], ill: '<rect x="30" y="30" width="140" height="64" rx="10" fill="#fff" stroke="#e8789b" stroke-width="3"/><path d="M30 42h140" stroke="#e8789b" stroke-width="3"/><rect x="48" y="52" width="46" height="30" rx="5" fill="#ffe3ec" stroke="#c0275a" stroke-width="2"/><text x="108" y="72" font-size="13" fill="#7d6571">sakuri</text>' },
+    { t: 'Ouvre un terminal dans le dossier', d: ['Dans Dolphin, ouvre le dossier ', 'sakuri', ' puis appuie sur ', 'F4', ' : un terminal intégré s’ouvre au bon endroit. Sinon, clic droit dans le dossier → « Ouvrir un terminal ici ».'], ill: TERM('<text x="28" y="56" font-size="10" fill="#f08aab" font-family="monospace">~/Téléchargements/sakuri</text><text x="30" y="76" font-size="12" fill="#ffe9f1" font-family="monospace">$ _</text>') },
+    { t: 'Lance la compilation', d: ['Colle cette commande. Elle installe ce qu’il faut puis construit l’AppImage : compte quelques minutes et une connexion internet.'], cmd: 'bash construire.sh', hint: 'À la fin, le terminal affiche « Terminé » avec le chemin du fichier.', ill: TERM('<text x="30" y="56" font-size="12" fill="#f08aab" font-family="monospace">$ bash construire.sh</text><text x="30" y="76" font-size="12" fill="#d6eadb" font-family="monospace">→ Construction…</text><rect x="30" y="86" width="110" height="8" rx="4" fill="#4a2536"/><rect x="30" y="86" width="70" height="8" rx="4" fill="#f08aab"/>') },
+    { t: 'Retrouve l’AppImage et lance Sakuri', d: [`Le fichier est dans le dossier `, 'dist', ` : `, SITE.linux.appimage, `. Lance-le depuis le terminal, ou fais un clic droit → Propriétés → Autorisations → « Est exécutable », puis double-clique.`], cmd: './dist/' + SITE.linux.appimage, hint: 'Si l’AppImage ne démarre pas : sudo dnf install fuse-libs. En dernier recours, ajoute --no-sandbox à la fin de la commande.', ill: '<rect x="30" y="26" width="140" height="68" rx="10" fill="#fff" stroke="#e8789b" stroke-width="3"/><path d="M30 38h140" stroke="#e8789b" stroke-width="3"/><circle cx="62" cy="66" r="14" fill="#ffe3ec" stroke="#c0275a" stroke-width="2"/><text x="62" y="71" text-anchor="middle" font-size="14" fill="#c0275a">桜</text><text x="86" y="62" font-size="11" fill="#3a2430">Sakuri</text><text x="86" y="77" font-size="11" fill="#7d6571">.AppImage</text>' }
+  ];
+  steps.forEach((s, i) => {
+    const body = el('div', {}, el('h3', { text: s.t }));
+    const p = el('p'); s.d.forEach((part, k) => p.append(k % 2 ? el('code', { class: 'i', text: part }) : document.createTextNode(part)));
+    body.append(p); if (s.cmd) body.append(term(s.cmd)); if (s.hint) body.append(el('p', { class: 'hint', text: s.hint }));
+    $('steps').append(el('div', { class: 'step reveal' }, el('div', { class: 'n', text: String(i + 1) }), body, el('div', { class: 'illu', 'aria-hidden': 'true' }, art(s.ill))));
+  });
+
+  // ── Nouveautés ──
+  const block = (title, arr) => arr.length ? [el('h4', { text: title }), el('ul', {}, ...arr.map((x) => el('li', { text: x })))] : [el('h4', { text: title }), el('p', { class: 'none', text: 'Aucune.' })];
+  const newest = {};
+  SITE.nouveautes.forEach((r) => { if (!newest[r.plateforme]) newest[r.plateforme] = r; });
+  const rels = SITE.nouveautes.map((r) => {
+    const node = el('article', { class: 'rel' + (newest[r.plateforme] === r ? ' latest' : '') },
+      el('div', { class: 'when' }, el('span', { class: 'v', text: 'v' + r.version }), el('span', { class: 'chip' + (r.plateforme === 'Android' ? ' pl-a' : r.plateforme === 'Site' ? ' s' : r.plateforme === 'Windows' ? ' pl-w' : ' pl-l'), text: r.plateforme }),
+        ...(newest[r.plateforme] === r ? [el('span', { class: 'badge', text: 'Dernière version' })] : []), el('time', { text: r.date })),
+      el('div', {}, ...block('Nouvelles fonctionnalités', r.nouveautes), ...block('Améliorations', r.ameliorations), ...block('Corrections', r.corrections)));
+    $('news').append(node); return [r, node];
+  });
+  const nfilters = ['Tout', 'Linux', 'Windows', 'Android', 'Site'];
+  nfilters.forEach((f, i) => {
+    const b = el('button', { type: 'button', text: f, 'aria-pressed': String(i === 0) });
+    b.addEventListener('click', () => {
+      $('ntabs').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      rels.forEach(([r, n]) => { n.hidden = f !== 'Tout' && r.plateforme !== f; });
+    });
+    $('ntabs').append(b);
+  });
+
+  // ── FAQ ──
+  SITE.faq.forEach(([q, a]) => $('faqs').append(el('details', {}, el('summary', { text: q }), el('p', { text: a }))));
+
+  // ── Infolettre : vraie inscription si SITE.newsletter.buttondown est rempli, sinon démonstration ──
+  const BD = String((SITE.newsletter && SITE.newsletter.buttondown) || '').trim();
+  const lp = $('letter-privacy');
+  if (lp) lp.textContent = BD
+    ? 'Si tu t’inscris aux actualités, ton adresse e-mail est transmise à Buttondown (buttondown.com), le service qui envoie les e-mails. Elle sert uniquement à t’annoncer les nouvelles versions de Sakuri. Chaque e-mail contient un lien pour te désinscrire, et tu peux aussi me demander de la supprimer.'
+    : 'Le champ d’inscription aux actualités n’est pas relié à un service d’envoi. Dans cette version, l’adresse saisie n’est ni enregistrée ni transmise.';
+  $('letter').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const mail = $('mail').value.trim();
+    const msg = $('letter-msg');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { msg.textContent = t('Saisis une adresse e-mail valide, par exemple ton@adresse.fr.'); return; }
+    if (!BD) {
+      msg.textContent = t('Merci ! Cette inscription est une démonstration : aucune adresse n’est enregistrée et aucun e-mail n’est envoyé.');
+      $('mail').value = '';
+      return;
+    }
+    const btn = $('letter').querySelector('button');
+    btn.disabled = true;
+    try {
+      const body = new URLSearchParams({ email: mail, embed: '1' });
+      await fetch('https://buttondown.com/api/emails/embed-subscribe/' + encodeURIComponent(BD), { method: 'POST', mode: 'no-cors', body });
+      msg.textContent = t('Merci ! Un e-mail de confirmation vient de t’être envoyé : clique sur le lien dedans pour valider ton inscription (regarde aussi les courriers indésirables).');
+      $('mail').value = '';
+    } catch (err) {
+      msg.textContent = t('L’inscription n’a pas pu partir (es-tu connecté à Internet ?). Réessaie dans un instant.');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // ── Pages légales / navigation ──
+  const LEGAL = ['confidentialite', 'conditions', 'cookies', 'communaute', 'marque'];
+  function route() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const legal = LEGAL.includes(id);
+    document.body.classList.toggle('on-legal', legal);
+    LEGAL.forEach((l) => $(l).classList.toggle('show', l === id));
+    if (legal) { scrollTo(0, 0); document.title = $(id).querySelector('h1').textContent + ' · Sakuri'; }
+    else {
+      document.title = 'Sakuri Browser 桜';
+      const t = id && $(id); if (t) requestAnimationFrame(() => t.scrollIntoView()); else if (!id) scrollTo(0, 0);
+    }
+    revealAll();
+  }
+  addEventListener('hashchange', route);
+
+  // ── Apparition douce ──
+  let io;
+  function revealAll() {
+    if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach((n) => n.classList.add('in')); return; }
+    io = io || new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
+    document.querySelectorAll('.reveal:not(.in)').forEach((n) => io.observe(n));
+  }
+
+  // ── Retour en haut ──
+  const tb = $('top-btn');
+  addEventListener('scroll', () => tb.classList.toggle('show', scrollY > 600), { passive: true });
+  tb.addEventListener('click', () => { history.replaceState(null, '', location.pathname + location.search); scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // ── Pétales ──
+  const cv = $('petals'), cx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let W = 0, H = 0, petals = [], raf = 0, burst = 0;
+  const color = () => getComputedStyle(document.documentElement).getPropertyValue('--sakura').trim() || '#e8789b';
+  function resize() { const d = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+  const mk = (top) => ({ x: Math.random() * W, y: top ? -20 : Math.random() * H, s: 6 + Math.random() * 8, v: .35 + Math.random() * .6, w: Math.random() * 2 * Math.PI, r: Math.random() * 6, vr: (Math.random() - .5) * .02 });
+  function frame() {
+    cx.clearRect(0, 0, W, H); cx.globalAlpha = .55; cx.fillStyle = color();
+    for (const p of petals) {
+      p.y += p.v * (1 + burst); p.w += .015; p.x += Math.sin(p.w) * .5 + .2; p.r += p.vr;
+      if (p.y > H + 20 || p.x > W + 20) Object.assign(p, mk(true));
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.beginPath(); cx.moveTo(0, 0); cx.bezierCurveTo(p.s, -p.s * .4, p.s, p.s, 0, p.s * 1.2); cx.bezierCurveTo(-p.s * .3, p.s * .5, -p.s * .3, p.s * .1, 0, 0); cx.fill(); cx.restore();
+    }
+    if (burst > 0) burst = Math.max(0, burst - .004);
+    raf = requestAnimationFrame(frame);
+  }
+  function startPetals() {
+    cancelAnimationFrame(raf); if (reduce.matches || document.hidden) { cx.clearRect(0, 0, W, H); return; }
+    resize(); const n = Math.min(26, Math.round(W / 55)); petals = Array.from({ length: n }, () => mk(false)); raf = requestAnimationFrame(frame);
+  }
+  addEventListener('resize', startPetals); document.addEventListener('visibilitychange', startPetals); reduce.addEventListener('change', startPetals);
+
+  // ── Code Konami ──
+  const seq = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']; let pos = 0;
+  addEventListener('keydown', (e) => {
+    if (/input|textarea/i.test((e.target.tagName || ''))) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; pos = k === seq[pos] ? pos + 1 : (k === seq[0] ? 1 : 0);
+    if (pos === seq.length) { pos = 0; $('secret').classList.add('show'); $('secret-close').focus(); if (!reduce.matches) { burst = 3; for (let i = 0; i < 30; i++) petals.push(mk(true)); setTimeout(() => { petals.length = Math.min(petals.length, Math.max(8, Math.round(W / 55))); }, 10000); } }
+  });
+  $('secret-close').addEventListener('click', () => $('secret').classList.remove('show'));
+  $('secret').addEventListener('click', (e) => { if (e.target === $('secret')) $('secret').classList.remove('show'); });
+
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') $('secret').classList.remove('show'); });
+
+  applyLang();
+  route(); startPetals();
+})();
+</script>
+</body>
+</html>

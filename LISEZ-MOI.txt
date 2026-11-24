@@ -1,0 +1,15 @@
+Site Sakuri — mode d'emploi
+1. Ouvre index.html dans ton navigateur (double-clic). Tout fonctionne hors ligne.
+2. Nouvelle version Android : copie ton APK dans telechargements/ sous le nom Sakuri.apk, puis change version et date dans index.html (bloc SITE). La taille et l'empreinte SHA-256 se calculent toutes seules quand le site est en ligne (https) ; hors ligne, remplis-les dans le bloc SITE.
+   Pour l'instant le site annonce Android 1.1.0 : le fichier Sakuri.apk n'est PAS inclus, ajoute le tien.
+2b. WINDOWS : sakuri-windows.zip (le .exe portable zippé, ~105 Mo) dépasse la limite de 100 Mo par fichier d'un dépôt GitHub. Il est donc publié dans une Release GitHub (onglet « Releases » du dépôt), et SITE.windows.fichier contient le lien de téléchargement de cette Release. Nouvelle version Windows : crée une nouvelle Release avec le nouveau zip, puis mets à jour fichier, taille, version, date et sha256 (sha256sum sakuri-windows.zip) dans SITE.windows.
+3. Nouvelle version Linux : remplace telechargements/sakuri-linux.zip et mets à jour le bloc SITE.linux.
+4. Nouveautés, FAQ, fonctions : même bloc SITE (la plus récente en premier).
+5. Captures : mets les images dans images/ puis indique leur chemin dans "galerie" (src: 'images/xxx.png').
+6. Logo : modifie le symbole <symbol id="logo"> au début de la page.
+Important : garde le dossier telechargements/ à côté d'index.html, sinon les boutons de téléchargement ne trouvent pas les fichiers.
+
+VERSION ANGLAISE
+Le site est écrit en français ; l'anglais passe par le dictionnaire EN_DICT (dans index.html, clé = texte français, valeur = anglais).
+La langue est détectée d'après le navigateur (français → FR, sinon EN). Les boutons FR / EN de l'en-tête, ou ?lang=fr / ?lang=en dans l'adresse, la forcent. Rien n'est enregistré (ni cookie, ni stockage).
+Quand tu ajoutes ou modifies un texte français, ajoute sa traduction dans EN_DICT. Pour voir ce qui manque : ouvre la page avec ?lang=en&untranslated puis regarde la console (les noms propres et textes déjà en anglais y apparaissent aussi, c'est normal).
