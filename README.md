@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://roxyfr.github.io/sakuri/"><img src="docs/logo.svg" width="96" alt="Logo Sakuri, une fleur de cerisier"></a>
+  <a href="https://roxyfr.github.io/Sakuri/"><img src="docs/logo.svg" width="96" alt="Logo Sakuri, une fleur de cerisier"></a>
 </p>
 
 <h1 align="center">Sakuri Browser 桜</h1>
@@ -17,15 +17,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/RoxyFr/sakuri/releases/download/windows-1.0.1/sakuri-windows.zip"><img src="https://img.shields.io/badge/Télécharger-Windows-3f6fb5?style=for-the-badge" alt="Télécharger pour Windows"></a>
-  <a href="https://roxyfr.github.io/sakuri/telechargements/Sakuri.apk"><img src="https://img.shields.io/badge/Télécharger-Android_(APK)-3d8a5f?style=for-the-badge" alt="Télécharger pour Android"></a>
-  <a href="https://github.com/RoxyFr/sakuri/releases/download/linux-1.3.3/Sakuri-1.3.3.AppImage"><img src="https://img.shields.io/badge/Télécharger-Linux-c2386f?style=for-the-badge" alt="Télécharger pour Linux"></a>
+  <a href="https://github.com/RoxyFr/Sakuri/releases/download/windows-1.0.1/sakuri-windows.zip"><img src="https://img.shields.io/badge/Télécharger-Windows-3f6fb5?style=for-the-badge" alt="Télécharger pour Windows"></a>
+  <a href="https://roxyfr.github.io/Sakuri/telechargements/Sakuri.apk"><img src="https://img.shields.io/badge/Télécharger-Android_(APK)-3d8a5f?style=for-the-badge" alt="Télécharger pour Android"></a>
+  <a href="https://github.com/RoxyFr/Sakuri/releases/download/linux-1.3.3/Sakuri-1.3.3.AppImage"><img src="https://img.shields.io/badge/Télécharger-Linux-c2386f?style=for-the-badge" alt="Télécharger pour Linux"></a>
 </p>
 
 <p align="center">
-  <a href="https://roxyfr.github.io/sakuri/"><img src="docs/site.png" width="760" alt="Le site de Sakuri : clique pour l'ouvrir"></a>
+  <a href="https://roxyfr.github.io/Sakuri/"><img src="docs/site.png" width="760" alt="Le site de Sakuri : clique pour l'ouvrir"></a>
   <br>
-  <a href="https://roxyfr.github.io/sakuri/"><b>🌸 Ouvrir le site de Sakuri</b></a>
+  <a href="https://roxyfr.github.io/Sakuri/"><b>🌸 Ouvrir le site de Sakuri</b></a>
 </p>
 
 <p align="center">
@@ -34,7 +34,7 @@
   <a href="#-installer-sakuri"><b>Installer</b></a> &nbsp;·&nbsp;
   <a href="#-configuration-requise"><b>Configuration</b></a> &nbsp;·&nbsp;
   <a href="#-questions-fréquentes"><b>FAQ</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/RoxyFr/sakuri/releases"><b>Tous les téléchargements</b></a>
+  <a href="https://github.com/RoxyFr/Sakuri/releases"><b>Tous les téléchargements</b></a>
 </p>
 
 ---
@@ -84,20 +84,20 @@ Rendus de l'interface réelle de Sakuri, avec des données d'exemple. Clique sur
 
 <table>
   <tr>
-    <td align="center" width="50%"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/linux-accueil.webp" alt="Page d'accueil"></a><br><sub>Page d'accueil</sub></td>
-    <td align="center" width="50%"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/linux-onglets.webp" alt="Groupes d'onglets"></a><br><sub>Groupes d'onglets</sub></td>
+    <td align="center" width="50%"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/linux-accueil.webp" alt="Page d'accueil"></a><br><sub>Page d'accueil</sub></td>
+    <td align="center" width="50%"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/linux-onglets.webp" alt="Groupes d'onglets"></a><br><sub>Groupes d'onglets</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/linux-lecture.webp" alt="Mode lecture"></a><br><sub>Mode lecture</sub></td>
-    <td align="center"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/linux-barre-favoris.webp" alt="Barre de favoris"></a><br><sub>Barre de favoris</sub></td>
+    <td align="center"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/linux-lecture.webp" alt="Mode lecture"></a><br><sub>Mode lecture</sub></td>
+    <td align="center"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/linux-barre-favoris.webp" alt="Barre de favoris"></a><br><sub>Barre de favoris</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/linux-epingles.webp" alt="Onglets épinglés"></a><br><sub>Onglets épinglés</sub></td>
-    <td align="center"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/linux-prive.webp" alt="Navigation privée"></a><br><sub>Navigation privée</sub></td>
+    <td align="center"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/linux-epingles.webp" alt="Onglets épinglés"></a><br><sub>Onglets épinglés</sub></td>
+    <td align="center"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/linux-prive.webp" alt="Navigation privée"></a><br><sub>Navigation privée</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/linux-parametres.webp" alt="Paramètres"></a><br><sub>Paramètres</sub></td>
-    <td align="center"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/linux-ne-pas-deranger.webp" alt="Ne pas me déranger"></a><br><sub>Ne pas me déranger</sub></td>
+    <td align="center"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/linux-parametres.webp" alt="Paramètres"></a><br><sub>Paramètres</sub></td>
+    <td align="center"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/linux-ne-pas-deranger.webp" alt="Ne pas me déranger"></a><br><sub>Ne pas me déranger</sub></td>
   </tr>
 </table>
 
@@ -105,9 +105,9 @@ Rendus de l'interface réelle de Sakuri, avec des données d'exemple. Clique sur
 
 <table>
   <tr>
-    <td align="center" width="33%"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/linux-nuit.webp" alt="Thème sombre"></a><br><sub>Mode sombre</sub></td>
-    <td align="center" width="33%"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/linux-fuji.webp" alt="Accent Fuji"></a><br><sub>Accent Fuji</sub></td>
-    <td align="center" width="33%"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/linux-matcha.webp" alt="Accent Matcha"></a><br><sub>Accent Matcha</sub></td>
+    <td align="center" width="33%"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/linux-nuit.webp" alt="Thème sombre"></a><br><sub>Mode sombre</sub></td>
+    <td align="center" width="33%"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/linux-fuji.webp" alt="Accent Fuji"></a><br><sub>Accent Fuji</sub></td>
+    <td align="center" width="33%"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/linux-matcha.webp" alt="Accent Matcha"></a><br><sub>Accent Matcha</sub></td>
   </tr>
 </table>
 
@@ -115,16 +115,16 @@ Rendus de l'interface réelle de Sakuri, avec des données d'exemple. Clique sur
 
 <table>
   <tr>
-    <td align="center" width="25%"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/android-accueil.webp" alt="Accueil Android"></a><br><sub>Accueil</sub></td>
-    <td align="center" width="25%"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/android-onglets.webp" alt="Onglets en cartes"></a><br><sub>Onglets en cartes</sub></td>
-    <td align="center" width="25%"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/android-menu.webp" alt="Menu"></a><br><sub>Menu</sub></td>
-    <td align="center" width="25%"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/android-favoris.webp" alt="Favoris"></a><br><sub>Favoris</sub></td>
+    <td align="center" width="25%"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/android-accueil.webp" alt="Accueil Android"></a><br><sub>Accueil</sub></td>
+    <td align="center" width="25%"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/android-onglets.webp" alt="Onglets en cartes"></a><br><sub>Onglets en cartes</sub></td>
+    <td align="center" width="25%"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/android-menu.webp" alt="Menu"></a><br><sub>Menu</sub></td>
+    <td align="center" width="25%"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/android-favoris.webp" alt="Favoris"></a><br><sub>Favoris</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/android-prive.webp" alt="Onglet privé"></a><br><sub>Onglet privé</sub></td>
-    <td align="center"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/android-lecture.webp" alt="Mode lecture"></a><br><sub>Mode lecture</sub></td>
-    <td align="center"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/android-nuit.webp" alt="Mode sombre"></a><br><sub>Mode sombre</sub></td>
-    <td align="center"><a href="https://roxyfr.github.io/sakuri/#galerie"><img src="images/android-parametres.webp" alt="Paramètres"></a><br><sub>Paramètres</sub></td>
+    <td align="center"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/android-prive.webp" alt="Onglet privé"></a><br><sub>Onglet privé</sub></td>
+    <td align="center"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/android-lecture.webp" alt="Mode lecture"></a><br><sub>Mode lecture</sub></td>
+    <td align="center"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/android-nuit.webp" alt="Mode sombre"></a><br><sub>Mode sombre</sub></td>
+    <td align="center"><a href="https://roxyfr.github.io/Sakuri/#galerie"><img src="images/android-parametres.webp" alt="Paramètres"></a><br><sub>Paramètres</sub></td>
   </tr>
 </table>
 
@@ -139,7 +139,7 @@ Rendus de l'interface réelle de Sakuri, avec des données d'exemple. Clique sur
   <tr valign="top">
     <td>
       <ol>
-        <li>Télécharge <a href="https://github.com/RoxyFr/sakuri/releases/download/windows-1.0.1/sakuri-windows.zip"><b>sakuri-windows.zip</b></a> (106 Mo).</li>
+        <li>Télécharge <a href="https://github.com/RoxyFr/Sakuri/releases/download/windows-1.0.1/sakuri-windows.zip"><b>sakuri-windows.zip</b></a> (106 Mo).</li>
         <li>Clic droit → <b>Extraire tout</b>.</li>
         <li>Lance <b>Sakuri-Windows-1.0.1.exe</b> : rien à installer.</li>
         <li>Si SmartScreen s'affiche : <b>Informations complémentaires</b> → <b>Exécuter quand même</b> (le fichier n'est pas signé).</li>
@@ -147,7 +147,7 @@ Rendus de l'interface réelle de Sakuri, avec des données d'exemple. Clique sur
     </td>
     <td>
       <ol>
-        <li>Télécharge <a href="https://roxyfr.github.io/sakuri/telechargements/Sakuri.apk"><b>Sakuri.apk</b></a> depuis le téléphone.</li>
+        <li>Télécharge <a href="https://roxyfr.github.io/Sakuri/telechargements/Sakuri.apk"><b>Sakuri.apk</b></a> depuis le téléphone.</li>
         <li>Ouvre-le et autorise l'installation si Android le demande.</li>
         <li>Si Play Protect avertit : <b>Installer quand même</b> (l'appli n'est pas sur le Play Store).</li>
         <li>Pour mettre à jour : installe le nouvel APK par-dessus, tes favoris restent.</li>
@@ -155,7 +155,7 @@ Rendus de l'interface réelle de Sakuri, avec des données d'exemple. Clique sur
     </td>
     <td>
       <ol>
-        <li>Télécharge <a href="https://github.com/RoxyFr/sakuri/releases/download/linux-1.3.3/Sakuri-1.3.3.AppImage"><b>Sakuri-1.3.3.AppImage</b></a> (121 Mo) : déjà prêt, rien à compiler.</li>
+        <li>Télécharge <a href="https://github.com/RoxyFr/Sakuri/releases/download/linux-1.3.3/Sakuri-1.3.3.AppImage"><b>Sakuri-1.3.3.AppImage</b></a> (121 Mo) : déjà prêt, rien à compiler.</li>
         <li>Clic droit → <b>Propriétés</b> → <b>Permissions</b> → coche <b>Exécutable</b>.</li>
         <li>Double-clique dessus : Sakuri se lance.</li>
         <li>Nobara / Fedora : si rien ne se passe, <code>sudo dnf install fuse-libs</code>.</li>
@@ -165,7 +165,7 @@ Rendus de l'interface réelle de Sakuri, avec des données d'exemple. Clique sur
 </table>
 
 > [!TIP]
-> Vérifie un fichier avant de l'ouvrir : son empreinte SHA-256 est affichée sur le [site](https://roxyfr.github.io/sakuri/#telechargements).<br>
+> Vérifie un fichier avant de l'ouvrir : son empreinte SHA-256 est affichée sur le [site](https://roxyfr.github.io/Sakuri/#telechargements).<br>
 > Windows (PowerShell) : `Get-FileHash sakuri-windows.zip` · Linux : `sha256sum Sakuri-1.3.3.AppImage`
 
 > [!NOTE]
@@ -207,11 +207,11 @@ Elle est plus légère et reprend les fonctions de la version Linux au fil des m
 <b>Linux :</b> supprime l'AppImage, et le dossier <code>~/.config/Sakuri</code> pour effacer aussi tes données.
 </details>
 
-Toutes les autres réponses sont sur le [site](https://roxyfr.github.io/sakuri/#faq).
+Toutes les autres réponses sont sur le [site](https://roxyfr.github.io/Sakuri/#faq).
 
 ---
 
 <p align="center">
   <sub>Sakuri est un projet personnel. Fait avec Electron et Chromium sur Linux et Windows, et le WebView d'Android sur téléphone : ces logiciels libres gardent leurs propres licences.</sub><br>
-  <a href="https://roxyfr.github.io/sakuri/"><b>roxyfr.github.io/sakuri</b></a> 🌸
+  <a href="https://roxyfr.github.io/Sakuri/"><b>roxyfr.github.io/Sakuri</b></a> 🌸
 </p>
