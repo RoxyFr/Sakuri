@@ -11,15 +11,15 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Linux-1.3.4-c2386f?style=for-the-badge&logo=linux&logoColor=white" alt="Linux 1.3.4">
-  <img src="https://img.shields.io/badge/Windows-1.0.2-3f6fb5?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 1.0.2">
+  <img src="https://img.shields.io/badge/Linux-1.3.5-c2386f?style=for-the-badge&logo=linux&logoColor=white" alt="Linux 1.3.5">
+  <img src="https://img.shields.io/badge/Windows-1.0.3-3f6fb5?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 1.0.3">
   <img src="https://img.shields.io/badge/Android-1.1.0-3d8a5f?style=for-the-badge&logo=android&logoColor=white" alt="Android 1.1.0">
 </p>
 
 <p align="center">
-  <a href="https://github.com/RoxyFr/Sakuri/releases/download/windows-1.0.2/sakuri-windows.zip"><img src="https://img.shields.io/badge/Télécharger-Windows-3f6fb5?style=for-the-badge" alt="Télécharger pour Windows"></a>
+  <a href="https://github.com/RoxyFr/Sakuri/releases/download/windows-1.0.3/sakuri-windows.zip"><img src="https://img.shields.io/badge/Télécharger-Windows-3f6fb5?style=for-the-badge" alt="Télécharger pour Windows"></a>
   <a href="https://roxyfr.github.io/Sakuri/telechargements/Sakuri.apk"><img src="https://img.shields.io/badge/Télécharger-Android_(APK)-3d8a5f?style=for-the-badge" alt="Télécharger pour Android"></a>
-  <a href="https://github.com/RoxyFr/Sakuri/releases/download/linux-1.3.4/Sakuri-1.3.4.AppImage"><img src="https://img.shields.io/badge/Télécharger-Linux-c2386f?style=for-the-badge" alt="Télécharger pour Linux"></a>
+  <a href="https://github.com/RoxyFr/Sakuri/releases/download/linux-1.3.5/Sakuri-1.3.5.AppImage"><img src="https://img.shields.io/badge/Télécharger-Linux-c2386f?style=for-the-badge" alt="Télécharger pour Linux"></a>
 </p>
 
 <p align="center">
@@ -132,16 +132,16 @@ Rendus de l'interface réelle de Sakuri, avec des données d'exemple. Clique sur
 
 <table>
   <tr>
-    <th width="33%">🪟 Windows 1.0.2</th>
+    <th width="33%">🪟 Windows 1.0.3</th>
     <th width="33%">🤖 Android 1.1.0</th>
-    <th width="33%">🐧 Linux 1.3.4</th>
+    <th width="33%">🐧 Linux 1.3.5</th>
   </tr>
   <tr valign="top">
     <td>
       <ol>
-        <li>Télécharge <a href="https://github.com/RoxyFr/Sakuri/releases/download/windows-1.0.2/sakuri-windows.zip"><b>sakuri-windows.zip</b></a> (106 Mo).</li>
+        <li>Télécharge <a href="https://github.com/RoxyFr/Sakuri/releases/download/windows-1.0.3/sakuri-windows.zip"><b>sakuri-windows.zip</b></a> (106 Mo).</li>
         <li>Clic droit → <b>Extraire tout</b>.</li>
-        <li>Lance <b>Sakuri-Windows-1.0.2.exe</b> : rien à installer.</li>
+        <li>Lance <b>Sakuri-Windows-1.0.3.exe</b> : rien à installer.</li>
         <li>Si SmartScreen s'affiche : <b>Informations complémentaires</b> → <b>Exécuter quand même</b> (le fichier n'est pas signé).</li>
       </ol>
     </td>
@@ -155,7 +155,7 @@ Rendus de l'interface réelle de Sakuri, avec des données d'exemple. Clique sur
     </td>
     <td>
       <ol>
-        <li>Télécharge <a href="https://github.com/RoxyFr/Sakuri/releases/download/linux-1.3.4/Sakuri-1.3.4.AppImage"><b>Sakuri-1.3.4.AppImage</b></a> (122 Mo) : déjà prêt, rien à compiler.</li>
+        <li>Télécharge <a href="https://github.com/RoxyFr/Sakuri/releases/download/linux-1.3.5/Sakuri-1.3.5.AppImage"><b>Sakuri-1.3.5.AppImage</b></a> (122 Mo) : déjà prêt, rien à compiler.</li>
         <li>Clic droit → <b>Propriétés</b> → <b>Permissions</b> → coche <b>Exécutable</b>.</li>
         <li>Double-clique dessus : Sakuri se lance.</li>
         <li>Nobara / Fedora : si rien ne se passe, <code>sudo dnf install fuse-libs</code>.</li>
@@ -166,10 +166,10 @@ Rendus de l'interface réelle de Sakuri, avec des données d'exemple. Clique sur
 
 > [!TIP]
 > Vérifie un fichier avant de l'ouvrir : son empreinte SHA-256 est affichée sur le [site](https://roxyfr.github.io/Sakuri/#telechargements).<br>
-> Windows (PowerShell) : `Get-FileHash sakuri-windows.zip` · Linux : `sha256sum Sakuri-1.3.4.AppImage`
+> Windows (PowerShell) : `Get-FileHash sakuri-windows.zip` · Linux : `sha256sum Sakuri-1.3.5.AppImage`
 
 > [!NOTE]
-> Linux 1.3.4 et Windows 1.0.2 embarquent **Chromium 156.0.8078.129** (Electron 45.6.1). Les fichiers ne contiennent que le programme : aucune donnée personnelle.
+> Linux 1.3.5 et Windows 1.0.3 embarquent **Chromium 156.0.8078.129** (Electron 45.6.1). Les fichiers ne contiennent que le programme : aucune donnée personnelle.
 
 ## 💻 Configuration requise
 
@@ -184,7 +184,7 @@ Rendus de l'interface réelle de Sakuri, avec des données d'exemple. Clique sur
 <details>
 <summary><b>Y a-t-il une version Windows ?</b></summary>
 <br>
-Oui, depuis le 10 novembre 2026 : Sakuri pour Windows (aujourd’hui en 1.0.2), un seul fichier .exe sans installation, qui reprend les fonctions de la version Linux. C'est une première version, moins testée que celle de Linux.
+Oui, depuis le 10 novembre 2026 : Sakuri pour Windows (aujourd’hui en 1.0.3), un seul fichier .exe sans installation, qui reprend les fonctions de la version Linux. C'est une première version, moins testée que celle de Linux.
 </details>
 
 <details>

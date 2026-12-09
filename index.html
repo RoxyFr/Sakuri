@@ -362,7 +362,7 @@ body.on-legal #home { display: none; }
 </header>
 
 <main class="wrap" id="contenu" tabindex="-1">
-<noscript><div class="noscript"><p><b>Sakuri Browser 桜</b> : un navigateur au parfum de cerisier en fleurs, pour Linux, Windows et Android.</p><p>Ce site a besoin de JavaScript pour s’afficher. Tu peux quand même télécharger directement : <a href="telechargements/Sakuri.apk">Sakuri.apk (Android)</a> · <a href="https://github.com/RoxyFr/Sakuri/releases/download/windows-1.0.2/sakuri-windows.zip">sakuri-windows.zip (Windows)</a> · <a href="https://github.com/RoxyFr/Sakuri/releases/download/linux-1.3.4/Sakuri-1.3.4.AppImage">Sakuri-1.3.3.AppImage (Linux)</a>.</p><p lang="en">English: Sakuri Browser is a browser with the scent of cherry blossoms, for Linux, Windows and Android. This site needs JavaScript to display; you can still download directly with the links above.</p></div></noscript>
+<noscript><div class="noscript"><p><b>Sakuri Browser 桜</b> : un navigateur au parfum de cerisier en fleurs, pour Linux, Windows et Android.</p><p>Ce site a besoin de JavaScript pour s’afficher. Tu peux quand même télécharger directement : <a href="telechargements/Sakuri.apk">Sakuri.apk (Android)</a> · <a href="https://github.com/RoxyFr/Sakuri/releases/download/windows-1.0.3/sakuri-windows.zip">sakuri-windows.zip (Windows)</a> · <a href="https://github.com/RoxyFr/Sakuri/releases/download/linux-1.3.5/Sakuri-1.3.5.AppImage">Sakuri-1.3.5.AppImage (Linux)</a>.</p><p lang="en">English: Sakuri Browser is a browser with the scent of cherry blossoms, for Linux, Windows and Android. This site needs JavaScript to display; you can still download directly with the links above.</p></div></noscript>
 <div id="home">
 
   <section class="hero" id="accueil">
@@ -685,12 +685,20 @@ const SITE = {
   // Windows et Linux : les fichiers dépassent les 100 Mo autorisés par fichier dans un dépôt GitHub, ils sont donc publiés
   // dans des Releases GitHub et les boutons pointent vers leur lien. Nouvelle version : nouvelle Release, puis mets à jour
   // fichier, taille et sha256 (sha256sum du fichier) ici.
-  windows: { version: '1.0.2', date: '8 décembre 2026', taille: '106 Mo', fichier: 'https://github.com/RoxyFr/Sakuri/releases/download/windows-1.0.2/sakuri-windows.zip', sha256: '30b329684cc3378f2b5fa1ee4363fd729c4cc35f1dc10f3dc33afdd11c09babe' },
-  linux:   { version: '1.3.4', date: '8 décembre 2026', taille: '122 Mo', fichier: 'https://github.com/RoxyFr/Sakuri/releases/download/linux-1.3.4/Sakuri-1.3.4.AppImage',
-             sha256: '564b2c1b73833e017d193ef048b556ad6174c43ac61b898a53aab0753dd50159' },
+  windows: { version: '1.0.3', date: '9 décembre 2026', taille: '106 Mo', fichier: 'https://github.com/RoxyFr/Sakuri/releases/download/windows-1.0.3/sakuri-windows.zip', sha256: 'daea86b89e647b432d65b3e112145c9192176d4665e2384341093eee451069b0' },
+  linux:   { version: '1.3.5', date: '9 décembre 2026', taille: '122 Mo', fichier: 'https://github.com/RoxyFr/Sakuri/releases/download/linux-1.3.5/Sakuri-1.3.5.AppImage',
+             sha256: 'db89b11393a57e60067f002617eb9ce3d11be546dbf215c6691c58f84fa5d5de' },
 
   // Version la plus récente en premier.
   nouveautes: [
+    { version: '1.3.5', plateforme: 'Linux', date: '9 décembre 2026',
+      nouveautes: [],
+      ameliorations: [],
+      corrections: ['Connexion Google réparée : Google refusait la connexion (« Impossible de vous connecter »). Sakuri se présente maintenant comme un vrai Chrome, automatiquement sur tous les sites et dans les fenêtres « Se connecter avec Google », sans réglage à changer'] },
+    { version: '1.0.3', plateforme: 'Windows', date: '9 décembre 2026',
+      nouveautes: [],
+      ameliorations: [],
+      corrections: ['Connexion Google réparée : Google refusait la connexion (« Impossible de vous connecter »). Sakuri se présente maintenant comme un vrai Chrome, automatiquement sur tous les sites et dans les fenêtres « Se connecter avec Google », sans réglage à changer'] },
     { version: '1.3.4', plateforme: 'Linux', date: '8 décembre 2026',
       nouveautes: [],
       ameliorations: ['Chromium mis à jour en version 156.0.8078.129 (Electron 45.6.1), avec les dernières corrections de sécurité'],
@@ -897,6 +905,7 @@ const EN_DICT = {
   "Étapes d’installation Linux, taille et empreinte SHA-256 de l’AppImage dans les téléchargements": "Linux install steps, AppImage size and SHA-256 fingerprint in the downloads",
   "Étapes d’installation Windows : le fichier .exe est directement dans le zip": "Windows install steps: the .exe file is directly in the zip",
   "Sakuri se télécharge maintenant déjà prêt : un fichier AppImage à lancer, plus besoin de compiler": "Sakuri can now be downloaded ready to use: an AppImage file to run, no more building",
+  "Connexion Google réparée : Google refusait la connexion (« Impossible de vous connecter »). Sakuri se présente maintenant comme un vrai Chrome, automatiquement sur tous les sites et dans les fenêtres « Se connecter avec Google », sans réglage à changer": "Google sign-in fixed: Google was refusing sign-in (“Couldn’t sign you in”). Sakuri now presents itself as a genuine Chrome, automatically on every site and in “Sign in with Google” windows, with no setting to change",
   "Chromium mis à jour en version 156.0.8078.129 (Electron 45.6.1), avec les dernières corrections de sécurité": "Chromium updated to version 156.0.8078.129 (Electron 45.6.1), with the latest security fixes",
   "Chromium mis à jour en version 156.0.8078.109 (Electron 45.5.0), avec les dernières corrections de sécurité": "Chromium updated to version 156.0.8078.109 (Electron 45.5.0), with the latest security fixes",
   "Paramètres → À propos : pour mettre à jour, il suffit de télécharger la nouvelle version sur le site": "Settings → About: to update, just download the new version from the website",
